@@ -658,6 +658,129 @@ a:hover .ext-arrow {
   margin-bottom: 0;
 }
 
+/* Bio Press Photo Download Card */
+.press-photo-card {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.press-photo-thumb {
+  padding: 1rem;
+  background: var(--surface-alt);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.press-photo-preview {
+  display: block;
+  line-height: 0;
+}
+
+.press-photo-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  background: #e5e5df;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.press-photo-preview:hover img {
+  border-color: var(--accent);
+  opacity: 0.92;
+}
+
+.press-photo-info {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.press-photo-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.press-photo-desc {
+  margin: 0.4rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.press-photo-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.press-photo-credit {
+  margin: 0.65rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.press-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--border-strong);
+  background: var(--ink);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.download-btn:hover,
+.download-btn:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.press-photo-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 0.2em;
+}
+
+.press-photo-view:hover {
+  text-decoration-color: var(--accent);
+}
+
 /* Contact Page */
 .email-card {
   display: flex;
@@ -923,5 +1046,18 @@ a:hover .ext-arrow {
   .hero-top,
   .bio-body {
     padding: 1.35rem;
+  }
+
+  .press-photo-card {
+    grid-template-columns: 1fr;
+  }
+
+  .press-photo-thumb {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .press-photo-info {
+    padding: 1.15rem;
   }
 }
