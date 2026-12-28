@@ -27,6 +27,11 @@ fi
 if [ "$has_changes" = true ]; then
   echo "Changes to deploy:"
   git status --short
+  read -r -p "Stage, commit, and push all changes above to main? [y/N] " reply
+  if [[ ! "$reply" =~ ^[Yy]$ ]]; then
+    echo "Aborted."
+    exit 1
+  fi
   git add -A
   commit_msg="${*:-Update site ($(date '+%Y-%m-%d %H:%M'))}"
   git commit -m "$commit_msg"

@@ -3,82 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact — Barnaby Skinner</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title data-title-en="Contact — Barnaby Skinner" data-title-de="Kontakt — Barnaby Skinner">Contact — Barnaby Skinner</title>
   <meta name="description" content="Contact Barnaby Skinner — email and social profiles.">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
-  <script>
-    (function () {
-      try {
-        var q = new URLSearchParams(window.location.search).get('lang');
-        var stored = window.localStorage.getItem('bs_lang');
-        var nav = (navigator.language || '').toLowerCase();
-        var lang = (q === 'en' || q === 'de') ? q : ((stored === 'en' || stored === 'de') ? stored : (nav.indexOf('de') === 0 ? 'de' : 'en'));
-        document.documentElement.dataset.lang = lang;
-        document.documentElement.lang = lang;
-      } catch (_) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=9">
-  <script defer src="../assets/js/site.js"></script>
+  <script src="../assets/js/lang-init.js?v=2"></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=13">
+  <script defer src="../assets/js/site.js?v=2"></script>
 </head>
 <body>
-  <div class="topbar-wrap">
-    <nav class="topbar" aria-label="Site navigation">
+  <a class="skip-link" href="#main-content">
+    <span data-lang-text="en">Skip to main content</span>
+    <span data-lang-text="de">Zum Hauptinhalt springen</span>
+  </a>
+
+  <header class="topbar-wrap">
+    <div class="topbar">
       <a class="site-brand" href="../index.html" data-nav-link>
         <span class="brand-mark" aria-hidden="true">+</span>
         <span>Barnaby Skinner</span>
       </a>
       <div class="topbar-right">
-        <div class="site-nav">
+        <nav class="site-nav" aria-label="Primary navigation" data-aria-label-en="Primary navigation" data-aria-label-de="Hauptnavigation">
           <a href="../index.html" data-nav-link>
-            <span class="nav-idx">01</span>
+            <span class="nav-idx" aria-hidden="true">01</span>
             <span data-lang-text="en">Home</span>
             <span data-lang-text="de">Start</span>
           </a>
           <a href="../bio/index.html" data-nav-link>
-            <span class="nav-idx">02</span>
+            <span class="nav-idx" aria-hidden="true">02</span>
             <span>Bio</span>
           </a>
           <a href="index.html" aria-current="page" data-nav-link>
-            <span class="nav-idx">03</span>
+            <span class="nav-idx" aria-hidden="true">03</span>
             <span data-lang-text="en">Contact</span>
             <span data-lang-text="de">Kontakt</span>
           </a>
-        </div>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-set-lang="de" aria-pressed="false">DE</button>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language" data-aria-label-en="Language" data-aria-label-de="Sprache">
+          <button type="button" class="lang-btn" data-set-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
         </div>
       </div>
       <div class="topbar-avatar" aria-hidden="true">
         <img src="../assets/img/barnaby-skinner.jpg" alt="" width="76" height="76">
       </div>
-    </nav>
-  </div>
+    </div>
+  </header>
 
   <div class="page">
-    <header class="page-header">
-      <div class="page-header-text">
-        <p class="hero-eyebrow">
-          <span><span class="status-dot" aria-hidden="true"></span>03 | CONTACT</span>
-          <span>ZH | CH</span>
-        </p>
-        <h1 class="page-title">
-          <span data-lang-text="en">Contact</span>
-          <span data-lang-text="de">Kontakt</span>
-        </h1>
-        <p class="page-lead" data-lang-text="en">Editorial inquiries, speaking invitations, and online profiles.</p>
-        <p class="page-lead" data-lang-text="de">Redaktionelle Anfragen, Vortragseinladungen und Profile im Netz.</p>
-      </div>
-    </header>
+    <main id="main-content" tabindex="-1">
+      <header class="page-header">
+        <div class="page-header-text">
+          <p class="hero-eyebrow" aria-hidden="true">
+            <span><span class="status-dot" aria-hidden="true"></span>03 | CONTACT</span>
+            <span>ZH | CH</span>
+          </p>
+          <h1 class="page-title">
+            <span data-lang-text="en">Contact</span>
+            <span data-lang-text="de">Kontakt</span>
+          </h1>
+          <p class="page-lead" data-lang-text="en">Editorial inquiries, speaking invitations, and online profiles.</p>
+          <p class="page-lead" data-lang-text="de">Redaktionelle Anfragen, Vortragseinladungen und Profile im Netz.</p>
+        </div>
+      </header>
 
-    <main>
       <section class="tech-section" aria-labelledby="heading-email">
         <div class="section-rail">
-          <span class="section-index">01 | DIRECT</span>
-          <h2 class="section-label" id="heading-email">Email</h2>
+          <span class="section-index" aria-hidden="true">01 | DIRECT</span>
+          <h2 class="section-label" id="heading-email">
+            <span data-lang-text="en">Email</span>
+            <span data-lang-text="de">E-Mail</span>
+          </h2>
           <p class="section-sub" data-lang-text="en">Editorial office &amp; direct correspondence.</p>
           <p class="section-sub" data-lang-text="de">Redaktion &amp; direkte Korrespondenz.</p>
         </div>
@@ -86,62 +85,69 @@
           <div class="email-card">
             <div>
               <a class="email-address" href="mailto:barnaby.skinner@nzz.ch">barnaby.skinner@nzz.ch</a>
-              <p class="email-meta" data-lang-text="en">Neue Zürcher Zeitung, Falkenstrasse 11, 8021 Zurich</p>
+              <p class="email-meta" data-lang-text="en"><span lang="de">Neue Zürcher Zeitung, Falkenstrasse 11,</span> 8021 Zurich</p>
               <p class="email-meta" data-lang-text="de">Neue Zürcher Zeitung, Falkenstrasse 11, 8021 Zürich</p>
             </div>
             <button type="button" class="copy-btn" data-copy-email="barnaby.skinner@nzz.ch">
-              <span data-lang-text="en">Copy Email</span>
-              <span data-lang-text="de">E-Mail kopieren</span>
+              <span class="copy-label-default" data-lang-text="en">Copy Email</span>
+              <span class="copy-label-default" data-lang-text="de">E-Mail kopieren</span>
+              <span class="copy-label-copied" data-lang-text="en">Copied</span>
+              <span class="copy-label-copied" data-lang-text="de">Kopiert</span>
             </button>
+            <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
           </div>
-          <!-- Optional personal email block:
-          <div class="email-card" style="margin-top: 1rem;">
-            <div>
-              <a class="email-address" href="mailto:hello@barnabyskinner.com">hello@barnabyskinner.com</a>
-            </div>
-          </div>
-          -->
         </div>
       </section>
 
       <section class="tech-section" aria-labelledby="heading-socials">
         <div class="section-rail">
-          <span class="section-index">02 | NETWORK</span>
-          <h2 class="section-label" id="heading-socials">Socials</h2>
+          <span class="section-index" aria-hidden="true">02 | NETWORK</span>
+          <h2 class="section-label" id="heading-socials">
+            <span data-lang-text="en">Socials</span>
+            <span data-lang-text="de">Profile</span>
+          </h2>
           <p class="section-sub" data-lang-text="en">Verified public profiles and code repositories.</p>
           <p class="section-sub" data-lang-text="de">Verifizierte öffentliche Profile und Code-Repositories.</p>
         </div>
         <div class="social-grid">
           <a class="social-tile" href="https://www.linkedin.com/in/barnabyskinner/" rel="noopener noreferrer" target="_blank">
             <div class="social-tile-head">
-              <span>01 | LINKEDIN</span>
+              <span><span aria-hidden="true">01 | </span>LinkedIn</span>
               <span class="ext-arrow" aria-hidden="true">↗</span>
             </div>
             <span class="social-handle">linkedin.com/in/barnabyskinner</span>
+            <span class="sr-only" data-lang-text="en"> (opens in new tab)</span>
+            <span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span>
           </a>
 
           <a class="social-tile" href="https://x.com/BarJack" rel="noopener noreferrer" target="_blank">
             <div class="social-tile-head">
-              <span>02 | X (TWITTER)</span>
+              <span><span aria-hidden="true">02 | </span>X (Twitter)</span>
               <span class="ext-arrow" aria-hidden="true">↗</span>
             </div>
             <span class="social-handle">@BarJack</span>
+            <span class="sr-only" data-lang-text="en"> (opens in new tab)</span>
+            <span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span>
           </a>
 
           <a class="social-tile" href="https://github.com/barjacks" rel="noopener noreferrer" target="_blank">
             <div class="social-tile-head">
-              <span>03 | GITHUB</span>
+              <span><span aria-hidden="true">03 | </span>GitHub</span>
               <span class="ext-arrow" aria-hidden="true">↗</span>
             </div>
             <span class="social-handle">github.com/barjacks</span>
+            <span class="sr-only" data-lang-text="en"> (opens in new tab)</span>
+            <span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span>
           </a>
 
-          <a class="social-tile" href="https://www.nzz.ch/impressum/barnaby-skinner-ld.1585761" rel="noopener noreferrer" target="_blank">
+          <a class="social-tile" href="https://www.nzz.ch/impressum/barnaby-skinner-ld.1585761" hreflang="de" rel="noopener noreferrer" target="_blank">
             <div class="social-tile-head">
-              <span>04 | NZZ</span>
+              <span><span aria-hidden="true">04 | </span>NZZ</span>
               <span class="ext-arrow" aria-hidden="true">↗</span>
             </div>
             <span class="social-handle">nzz.ch/impressum/barnaby-skinner</span>
+            <span class="sr-only" data-lang-text="en"> (opens in new tab)</span>
+            <span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span>
           </a>
         </div>
       </section>

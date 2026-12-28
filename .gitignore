@@ -5,3 +5,4 @@ PLAN.md
 _site/
 # Keep raw Squarespace XML exports untracked so unpublished drafts or private metadata are not pushed publicly.
 *.xml
+extracted-photos/

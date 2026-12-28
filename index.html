@@ -3,129 +3,122 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Barnaby Skinner</title>
   <meta name="description" content="Barnaby Skinner — Deputy Editor-in-Chief at Neue Zürcher Zeitung (NZZ). Writing, speaking, analysing, visualising, and training.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
-  <script>
-    (function () {
-      try {
-        var q = new URLSearchParams(window.location.search).get('lang');
-        var stored = window.localStorage.getItem('bs_lang');
-        var nav = (navigator.language || '').toLowerCase();
-        var lang = (q === 'en' || q === 'de') ? q : ((stored === 'en' || stored === 'de') ? stored : (nav.indexOf('de') === 0 ? 'de' : 'en'));
-        document.documentElement.dataset.lang = lang;
-        document.documentElement.lang = lang;
-      } catch (_) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=9">
-  <script defer src="assets/js/site.js"></script>
+  <script src="assets/js/lang-init.js?v=2"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=13">
+  <script defer src="assets/js/site.js?v=2"></script>
 </head>
 <body>
-  <div class="topbar-wrap">
-    <nav class="topbar" aria-label="Site navigation">
+  <a class="skip-link" href="#main-content">
+    <span data-lang-text="en">Skip to main content</span>
+    <span data-lang-text="de">Zum Hauptinhalt springen</span>
+  </a>
+
+  <header class="topbar-wrap">
+    <div class="topbar">
       <a class="site-brand" href="index.html" data-nav-link>
         <span class="brand-mark" aria-hidden="true">+</span>
         <span>Barnaby Skinner</span>
       </a>
       <div class="topbar-right">
-        <div class="site-nav">
+        <nav class="site-nav" aria-label="Primary navigation" data-aria-label-en="Primary navigation" data-aria-label-de="Hauptnavigation">
           <a href="index.html" aria-current="page" data-nav-link>
-            <span class="nav-idx">01</span>
+            <span class="nav-idx" aria-hidden="true">01</span>
             <span data-lang-text="en">Home</span>
             <span data-lang-text="de">Start</span>
           </a>
           <a href="bio/index.html" data-nav-link>
-            <span class="nav-idx">02</span>
+            <span class="nav-idx" aria-hidden="true">02</span>
             <span>Bio</span>
           </a>
           <a href="contact/index.html" data-nav-link>
-            <span class="nav-idx">03</span>
+            <span class="nav-idx" aria-hidden="true">03</span>
             <span data-lang-text="en">Contact</span>
             <span data-lang-text="de">Kontakt</span>
           </a>
-        </div>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-set-lang="de" aria-pressed="false">DE</button>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language" data-aria-label-en="Language" data-aria-label-de="Sprache">
+          <button type="button" class="lang-btn" data-set-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
         </div>
       </div>
       <div class="topbar-avatar" aria-hidden="true">
         <img src="assets/img/barnaby-skinner.jpg" alt="" width="76" height="76">
       </div>
-    </nav>
-  </div>
+    </div>
+  </header>
 
   <div class="page">
-    <header class="hero-card">
-      <div class="hero-main">
-        <div class="hero-top">
-          <p class="hero-eyebrow">
-            <span><span class="status-dot" aria-hidden="true"></span>ZH | 47.37°N 8.54°E</span>
-            <span>NZZ | TECH &amp; DEVELOPMENT</span>
-          </p>
-          <h1 class="hero-name">Barnaby Skinner</h1>
-          <p class="hero-role" data-lang-text="en">
-            Deputy Editor-in-Chief at <em>Neue Zürcher Zeitung</em> — journalism, data, visual storytelling, and editorial AI.
-          </p>
-          <p class="hero-role" data-lang-text="de">
-            Stellvertretender Chefredaktor der <em>Neuen Zürcher Zeitung</em> — Journalismus, Daten, Visualisierung und redaktionelle KI.
-          </p>
+    <main id="main-content" tabindex="-1">
+      <header class="hero-card">
+        <div class="hero-main">
+          <div class="hero-top">
+            <p class="hero-eyebrow" aria-hidden="true">
+              <span><span class="status-dot" aria-hidden="true"></span>ZH | 47.37°N 8.54°E</span>
+              <span>NZZ | TECH &amp; DEVELOPMENT</span>
+            </p>
+            <h1 class="hero-name">Barnaby Skinner</h1>
+            <p class="hero-role" data-lang-text="en">
+              Deputy Editor-in-Chief at <em lang="de">Neue Zürcher Zeitung</em> — journalism, data, visual storytelling, and editorial AI.
+            </p>
+            <p class="hero-role" data-lang-text="de">
+              Stellvertretender Chefredaktor der <em>Neuen Zürcher Zeitung</em> — Journalismus, Daten, Visualisierung und redaktionelle KI.
+            </p>
+          </div>
+
+          <nav class="pillar-strip" aria-label="Frontpage sections" data-aria-label-en="Frontpage sections" data-aria-label-de="Bereiche der Startseite">
+            <a class="pillar-link" href="#writing">
+              <span class="pillar-num" aria-hidden="true">01</span>
+              <span data-lang-text="en">Writing</span>
+              <span data-lang-text="de">Schreiben</span>
+            </a>
+            <a class="pillar-link" href="#speaking">
+              <span class="pillar-num" aria-hidden="true">02</span>
+              <span data-lang-text="en">Speaking</span>
+              <span data-lang-text="de">Sprechen</span>
+            </a>
+            <a class="pillar-link" href="#analysing">
+              <span class="pillar-num" aria-hidden="true">03</span>
+              <span data-lang-text="en">Analysing</span>
+              <span data-lang-text="de">Analysieren</span>
+            </a>
+            <a class="pillar-link" href="#visualising">
+              <span class="pillar-num" aria-hidden="true">04</span>
+              <span data-lang-text="en">Visualising</span>
+              <span data-lang-text="de">Visualisieren</span>
+            </a>
+            <a class="pillar-link" href="#training">
+              <span class="pillar-num" aria-hidden="true">05</span>
+              <span data-lang-text="en">Training</span>
+              <span data-lang-text="de">Ausbildung</span>
+            </a>
+          </nav>
         </div>
 
-        <nav class="pillar-strip" aria-label="Frontpage sections">
-          <a class="pillar-link" href="#writing">
-            <span class="pillar-num">01</span>
-            <span data-lang-text="en">Writing</span>
-            <span data-lang-text="de">Schreiben</span>
-          </a>
-          <a class="pillar-link" href="#speaking">
-            <span class="pillar-num">02</span>
-            <span data-lang-text="en">Speaking</span>
-            <span data-lang-text="de">Sprechen</span>
-          </a>
-          <a class="pillar-link" href="#analysing">
-            <span class="pillar-num">03</span>
-            <span data-lang-text="en">Analysing</span>
-            <span data-lang-text="de">Analysieren</span>
-          </a>
-          <a class="pillar-link" href="#visualising">
-            <span class="pillar-num">04</span>
-            <span data-lang-text="en">Visualising</span>
-            <span data-lang-text="de">Visualisieren</span>
-          </a>
-          <a class="pillar-link" href="#training">
-            <span class="pillar-num">05</span>
-            <span data-lang-text="en">Training</span>
-            <span data-lang-text="de">Ausbildung</span>
-          </a>
-        </nav>
-      </div>
-
-      <aside class="hero-portrait-cell">
-        <div class="hero-portrait-frame">
-          <img src="assets/img/barnaby-skinner.jpg" alt="Portrait of Barnaby Skinner" width="400" height="400">
-          <p class="hero-portrait-credit">
-            <span data-lang-text="en">Photo: KEYSTONE / Gaëtan Bally</span>
-            <span data-lang-text="de">Foto: KEYSTONE / Gaëtan Bally</span>
-          </p>
+        <div class="hero-portrait-cell">
+          <div class="hero-portrait-frame">
+            <img src="assets/img/barnaby-skinner.jpg" alt="Portrait of Barnaby Skinner" data-alt-en="Portrait of Barnaby Skinner" data-alt-de="Porträt von Barnaby Skinner" width="400" height="400">
+            <p class="hero-portrait-credit">
+              <span data-lang-text="en">Photo: KEYSTONE / Gaëtan Bally</span>
+              <span data-lang-text="de">Foto: KEYSTONE / Gaëtan Bally</span>
+            </p>
+          </div>
+          <div class="hero-portrait-meta">
+            <span aria-hidden="true">FIG. 01 | BSK</span>
+            <a href="bio/index.html" data-nav-link>Bio <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-        <div class="hero-portrait-meta">
-          <span>FIG. 01 | BSK</span>
-          <a href="bio/index.html" data-nav-link>
-            <span data-lang-text="en">Bio →</span>
-            <span data-lang-text="de">Bio →</span>
-          </a>
-        </div>
-      </aside>
-    </header>
+      </header>
 
-    <main>
       <section class="tech-section" id="writing" aria-labelledby="heading-writing">
         <div class="section-rail">
-          <span class="section-index">01 | WRITING</span>
+          <span class="section-index" aria-hidden="true">01 | WRITING</span>
           <h2 class="section-label" id="heading-writing">
             <span data-lang-text="en">Writing</span>
             <span data-lang-text="de">Schreiben</span>
@@ -138,179 +131,179 @@
             <!-- To add archived articles locally later, add <li> items here pointing to e.g. articles/slug/index.html -->
             <li class="entry-item entry-item--has-thumb">
               <div class="entry-aside">
-                <span class="entry-date">2026.11.12</span>
+                <time class="entry-date" datetime="2026-11-12">2026.11.12</time>
                 <span class="entry-tag">NZZ</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://www.nzz.ch/feuilleton/eine-ki-fuehrt-auftraege-perfekt-aus-aber-sie-uebernimmt-keine-moralische-verantwortung-ld.10055541" rel="noopener noreferrer" target="_blank">«Eine KI führt Aufträge perfekt aus, aber sie übernimmt keine moralische Verantwortung» <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Neue Zürcher Zeitung — Feuilleton</span>
+                <a class="entry-title" href="https://www.nzz.ch/feuilleton/eine-ki-fuehrt-auftraege-perfekt-aus-aber-sie-uebernimmt-keine-moralische-verantwortung-ld.10055541" hreflang="de" rel="noopener noreferrer" target="_blank"><span lang="de">«Eine KI führt Aufträge perfekt aus, aber sie übernimmt keine moralische Verantwortung»</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" lang="de">Neue Zürcher Zeitung — Feuilleton</span>
                 <p class="entry-desc" data-lang-text="en">Essay on delegation, algorithmic execution, and why moral judgement cannot be outsourced to software.</p>
                 <p class="entry-desc" data-lang-text="de">Über Delegation, algorithmische Ausführung und die Frage, warum moralische Verantwortung nicht an Systeme übergeht.</p>
               </div>
-              <figure class="entry-thumb-figure">
+              <div class="entry-thumb-figure">
                 <a class="entry-thumb" href="https://www.nzz.ch/feuilleton/eine-ki-fuehrt-auftraege-perfekt-aus-aber-sie-uebernimmt-keine-moralische-verantwortung-ld.10055541" rel="noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
                   <img src="assets/img/teasers/nzz-10055541.jpg" alt="" width="640" height="360" loading="lazy">
                 </a>
-                <figcaption class="entry-thumb-credit">
+                <p class="entry-thumb-credit">
                   <span data-lang-text="en">Photo: Karin Hofer / NZZ</span>
                   <span data-lang-text="de">Foto: Karin Hofer / NZZ</span>
-                </figcaption>
-              </figure>
+                </p>
+              </div>
             </li>
             <li class="entry-item entry-item--has-thumb">
               <div class="entry-aside">
-                <span class="entry-date">2026.08.06</span>
+                <time class="entry-date" datetime="2026-08-06">2026.08.06</time>
                 <span class="entry-tag">NZZ</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://www.nzz.ch/meinung/die-ki-bedeutet-das-ende-der-schreibromantik-das-ist-gut-so-ld.10017774" rel="noopener noreferrer" target="_blank">Die KI bedeutet das Ende der Schreibromantik. Das ist gut so <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Neue Zürcher Zeitung — Meinung</span>
+                <a class="entry-title" href="https://www.nzz.ch/meinung/die-ki-bedeutet-das-ende-der-schreibromantik-das-ist-gut-so-ld.10017774" hreflang="de" rel="noopener noreferrer" target="_blank"><span lang="de">Die KI bedeutet das Ende der Schreibromantik. Das ist gut so</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" lang="de">Neue Zürcher Zeitung — Meinung</span>
                 <p class="entry-desc" data-lang-text="en">How generative AI strips away formulaic prose and raises the bar for original reporting and editorial judgement.</p>
                 <p class="entry-desc" data-lang-text="de">Warum generative KI formelhaftes Schreiben verdrängt und den Anspruch an eigenständigen Journalismus erhöht.</p>
               </div>
-              <figure class="entry-thumb-figure">
+              <div class="entry-thumb-figure">
                 <a class="entry-thumb" href="https://www.nzz.ch/meinung/die-ki-bedeutet-das-ende-der-schreibromantik-das-ist-gut-so-ld.10017774" rel="noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
                   <img src="assets/img/teasers/nzz-10017774.jpg" alt="" width="640" height="360" loading="lazy">
                 </a>
-                <figcaption class="entry-thumb-credit">Illustration: Peter Gut / NZZ</figcaption>
-              </figure>
+                <p class="entry-thumb-credit">Illustration: Peter Gut / NZZ</p>
+              </div>
             </li>
             <li class="entry-item entry-item--has-thumb">
               <div class="entry-aside">
-                <span class="entry-date">2026.06.16</span>
+                <time class="entry-date" datetime="2026-06-16">2026.06.16</time>
                 <span class="entry-tag">NZZ</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://www.nzz.ch/feuilleton/fuer-die-tech-milliardaere-ist-ein-feudaler-palast-der-ultimative-beweis-dafuer-dass-man-gewonnen-hat-waehrend-alle-anderen-leiden-ld.10010220" rel="noopener noreferrer" target="_blank">«Für die Tech-Milliardäre ist ein feudaler Palast der ultimative Beweis dafür, dass man ‹gewonnen› hat – während alle anderen leiden» <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Neue Zürcher Zeitung — Feuilleton</span>
+                <a class="entry-title" href="https://www.nzz.ch/feuilleton/fuer-die-tech-milliardaere-ist-ein-feudaler-palast-der-ultimative-beweis-dafuer-dass-man-gewonnen-hat-waehrend-alle-anderen-leiden-ld.10010220" hreflang="de" rel="noopener noreferrer" target="_blank"><span lang="de">«Für die Tech-Milliardäre ist ein feudaler Palast der ultimative Beweis dafür, dass man ‹gewonnen› hat – während alle anderen leiden»</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" lang="de">Neue Zürcher Zeitung — Feuilleton</span>
                 <p class="entry-desc" data-lang-text="en">Interview with media theorist Douglas Rushkoff on Silicon Valley’s dystopian worldview, tech billionaires, and AI.</p>
                 <p class="entry-desc" data-lang-text="de">Gespräch mit dem amerikanischen Medientheoretiker Douglas Rushkoff über den dystopischen Weltgeist des Silicon Valley und KI.</p>
               </div>
-              <figure class="entry-thumb-figure">
+              <div class="entry-thumb-figure">
                 <a class="entry-thumb" href="https://www.nzz.ch/feuilleton/fuer-die-tech-milliardaere-ist-ein-feudaler-palast-der-ultimative-beweis-dafuer-dass-man-gewonnen-hat-waehrend-alle-anderen-leiden-ld.10010220" rel="noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
                   <img src="assets/img/teasers/nzz-10010220.jpg" alt="" width="640" height="360" loading="lazy">
                 </a>
-                <figcaption class="entry-thumb-credit">
+                <p class="entry-thumb-credit">
                   <span data-lang-text="en">Photo: Fronteiras do Pensamento ·</span>
                   <span data-lang-text="de">Foto: Fronteiras do Pensamento ·</span>
-                  <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a>
-                </figcaption>
-              </figure>
+                  <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0<span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                </p>
+              </div>
             </li>
             <li class="entry-item entry-item--has-thumb">
               <div class="entry-aside">
-                <span class="entry-date">2026.06.12</span>
+                <time class="entry-date" datetime="2026-06-12">2026.06.12</time>
                 <span class="entry-tag">NZZ</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://www.nzz.ch/technologie/in-hundert-jahren-werden-historiker-die-ki-interviewen-um-epochen-zu-erforschen-ld.10006527" rel="noopener noreferrer" target="_blank">«In hundert Jahren werden Historiker die KI interviewen, um Epochen zu erforschen» <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Neue Zürcher Zeitung — Technologie</span>
+                <a class="entry-title" href="https://www.nzz.ch/technologie/in-hundert-jahren-werden-historiker-die-ki-interviewen-um-epochen-zu-erforschen-ld.10006527" hreflang="de" rel="noopener noreferrer" target="_blank"><span lang="de">«In hundert Jahren werden Historiker die KI interviewen, um Epochen zu erforschen»</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" lang="de">Neue Zürcher Zeitung — Technologie</span>
                 <p class="entry-desc" data-lang-text="en">Interview with computer scientist Damian Borth on Switzerland hosting the Internet Archive and preserving knowledge in the AI era.</p>
                 <p class="entry-desc" data-lang-text="de">Gespräch mit dem Informatiker Damian Borth über das Internet Archive in der Schweiz und Langzeitgedächtnis im KI-Zeitalter.</p>
               </div>
-              <figure class="entry-thumb-figure">
+              <div class="entry-thumb-figure">
                 <a class="entry-thumb" href="https://www.nzz.ch/technologie/in-hundert-jahren-werden-historiker-die-ki-interviewen-um-epochen-zu-erforschen-ld.10006527" rel="noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
                   <img src="assets/img/teasers/nzz-10006527.jpg" alt="" width="640" height="360" loading="lazy">
                 </a>
-                <figcaption class="entry-thumb-credit">
+                <p class="entry-thumb-credit">
                   <span data-lang-text="en">Photo: Brandstätter / Hulton / Getty</span>
                   <span data-lang-text="de">Foto: Brandstätter / Hulton / Getty</span>
-                </figcaption>
-              </figure>
+                </p>
+              </div>
             </li>
             <li class="entry-item entry-item--has-thumb">
               <div class="entry-aside">
-                <span class="entry-date">2026.03.30</span>
+                <time class="entry-date" datetime="2026-03-30">2026.03.30</time>
                 <span class="entry-tag">NZZ</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://www.nzz.ch/meinung/die-architektur-der-ahnungslosigkeit-warum-der-service-public-ein-neues-betriebssystem-braucht-ld.1930447" rel="noopener noreferrer" target="_blank">Die Architektur der Ahnungslosigkeit: Warum der Service public ein neues Betriebssystem braucht <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Neue Zürcher Zeitung — Meinung</span>
+                <a class="entry-title" href="https://www.nzz.ch/meinung/die-architektur-der-ahnungslosigkeit-warum-der-service-public-ein-neues-betriebssystem-braucht-ld.1930447" hreflang="de" rel="noopener noreferrer" target="_blank"><span lang="de">Die Architektur der Ahnungslosigkeit: Warum der Service public ein neues Betriebssystem braucht</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" lang="de">Neue Zürcher Zeitung — Meinung</span>
                 <p class="entry-desc" data-lang-text="en">On rethinking public broadcasting beyond content production toward open digital infrastructure.</p>
                 <p class="entry-desc" data-lang-text="de">Ein Plädoyer für den Wandel des Service public vom reinen Inhalte-Produzenten hin zu digitaler Infrastruktur.</p>
               </div>
-              <figure class="entry-thumb-figure">
+              <div class="entry-thumb-figure">
                 <a class="entry-thumb" href="https://www.nzz.ch/meinung/die-architektur-der-ahnungslosigkeit-warum-der-service-public-ein-neues-betriebssystem-braucht-ld.1930447" rel="noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
                   <img src="assets/img/teasers/nzz-1930447.jpg" alt="" width="640" height="360" loading="lazy">
                 </a>
-                <figcaption class="entry-thumb-credit">Illustration: Peter Gut / NZZ</figcaption>
-              </figure>
+                <p class="entry-thumb-credit">Illustration: Peter Gut / NZZ</p>
+              </div>
             </li>
             <li class="entry-item entry-item--has-thumb">
               <div class="entry-aside">
-                <span class="entry-date">2026.01.19</span>
+                <time class="entry-date" datetime="2026-01-19">2026.01.19</time>
                 <span class="entry-tag">NZZ</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://www.nzz.ch/feuilleton/jenseits-von-rechter-und-linker-politik-die-wahrheit-ist-nicht-tot-sie-ist-nur-schlecht-verlinkt-ld.1919706" rel="noopener noreferrer" target="_blank">Jenseits von rechter und linker Politik: Die Wahrheit ist nicht tot, sie ist nur schlecht verlinkt <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Neue Zürcher Zeitung — Feuilleton</span>
+                <a class="entry-title" href="https://www.nzz.ch/feuilleton/jenseits-von-rechter-und-linker-politik-die-wahrheit-ist-nicht-tot-sie-ist-nur-schlecht-verlinkt-ld.1919706" hreflang="de" rel="noopener noreferrer" target="_blank"><span lang="de">Jenseits von rechter und linker Politik: Die Wahrheit ist nicht tot, sie ist nur schlecht verlinkt</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" lang="de">Neue Zürcher Zeitung — Feuilleton</span>
                 <p class="entry-desc" data-lang-text="en">Why verification, source linking, and context matter more than partisan framing in the attention economy.</p>
                 <p class="entry-desc" data-lang-text="de">Über Quellenverlinkung, Verifikation und die Grenzen polarisierter Debatten in der Aufmerksamkeitsökonomie.</p>
               </div>
-              <figure class="entry-thumb-figure">
+              <div class="entry-thumb-figure">
                 <a class="entry-thumb" href="https://www.nzz.ch/feuilleton/jenseits-von-rechter-und-linker-politik-die-wahrheit-ist-nicht-tot-sie-ist-nur-schlecht-verlinkt-ld.1919706" rel="noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
                   <img src="assets/img/teasers/nzz-1919706.jpg" alt="" width="640" height="360" loading="lazy">
                 </a>
-                <figcaption class="entry-thumb-credit">
+                <p class="entry-thumb-credit">
                   <span data-lang-text="en">Photo: Noam Galai / Getty</span>
                   <span data-lang-text="de">Foto: Noam Galai / Getty</span>
-                </figcaption>
-              </figure>
+                </p>
+              </div>
             </li>
             <li class="entry-item entry-item--has-thumb">
               <div class="entry-aside">
-                <span class="entry-date" data-lang-text="en">2023.10.18</span>
-                <span class="entry-date" data-lang-text="de">2023.10.16</span>
+                <time class="entry-date" datetime="2023-10-18" data-lang-text="en">2023.10.18</time>
+                <time class="entry-date" datetime="2023-10-16" data-lang-text="de">2023.10.16</time>
                 <span class="entry-tag">NZZ</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" data-lang-text="en" href="https://www.nzz.ch/english/olga-rudenko-editor-in-chief-of-the-kyiv-independent-on-corruption-and-war-ld.1761010" rel="noopener noreferrer" target="_blank">«This is not Putin’s war. This is a war of hundreds of thousands of people in Russia who wish death to all Ukrainians» <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <a class="entry-title" data-lang-text="de" href="https://www.nzz.ch/feuilleton/medien/das-ist-nicht-putins-krieg-das-ist-ein-krieg-von-hunderttausenden-russen-die-allen-in-der-ukraine-den-tod-wuenschen-ld.1758617" rel="noopener noreferrer" target="_blank">«Das ist nicht Putins Krieg. Das ist ein Krieg Hunderttausender Russen, die allen in der Ukraine den Tod wünschen» <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta" data-lang-text="en">Neue Zürcher Zeitung — NZZ in English</span>
+                <a class="entry-title" data-lang-text="en" href="https://www.nzz.ch/english/olga-rudenko-editor-in-chief-of-the-kyiv-independent-on-corruption-and-war-ld.1761010" hreflang="en" rel="noopener noreferrer" target="_blank">«This is not Putin’s war. This is a war of hundreds of thousands of people in Russia who wish death to all Ukrainians» <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+                <a class="entry-title" data-lang-text="de" href="https://www.nzz.ch/feuilleton/medien/das-ist-nicht-putins-krieg-das-ist-ein-krieg-von-hunderttausenden-russen-die-allen-in-der-ukraine-den-tod-wuenschen-ld.1758617" hreflang="de" rel="noopener noreferrer" target="_blank">«Das ist nicht Putins Krieg. Das ist ein Krieg Hunderttausender Russen, die allen in der Ukraine den Tod wünschen» <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" data-lang-text="en"><span lang="de">Neue Zürcher Zeitung</span> — NZZ in English</span>
                 <span class="entry-meta" data-lang-text="de">Neue Zürcher Zeitung — Feuilleton</span>
                 <p class="entry-desc" data-lang-text="en">Interview with Olga Rudenko, editor-in-chief of the Kyiv Independent, on wartime journalism, corruption, and Ukraine’s resilience.</p>
                 <p class="entry-desc" data-lang-text="de">Gespräch mit Olga Rudenko, Chefredaktorin des «Kyiv Independent», über Journalismus im Krieg, Korruption und die Widerstandskraft der Ukraine.</p>
               </div>
-              <figure class="entry-thumb-figure">
+              <div class="entry-thumb-figure">
                 <a class="entry-thumb" data-lang-text="en" href="https://www.nzz.ch/english/olga-rudenko-editor-in-chief-of-the-kyiv-independent-on-corruption-and-war-ld.1761010" rel="noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
                   <img src="assets/img/teasers/nzz-1761010.jpg" alt="" width="640" height="360" loading="lazy">
                 </a>
                 <a class="entry-thumb" data-lang-text="de" href="https://www.nzz.ch/feuilleton/medien/das-ist-nicht-putins-krieg-das-ist-ein-krieg-von-hunderttausenden-russen-die-allen-in-der-ukraine-den-tod-wuenschen-ld.1758617" rel="noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
                   <img src="assets/img/teasers/nzz-1761010.jpg" alt="" width="640" height="360" loading="lazy">
                 </a>
-                <figcaption class="entry-thumb-credit">
+                <p class="entry-thumb-credit">
                   <span data-lang-text="en">Photo: Serge Picard / Agence Vu</span>
                   <span data-lang-text="de">Foto: Serge Picard / Agence Vu</span>
-                </figcaption>
-              </figure>
+                </p>
+              </div>
             </li>
             <li class="entry-item entry-item--has-thumb">
               <div class="entry-aside">
-                <span class="entry-date">2022.03.22</span>
+                <time class="entry-date" datetime="2022-03-22">2022.03.22</time>
                 <span class="entry-tag">OSINT</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://www.nzz.ch/visuals/ich-verfolge-in-echtzeit-wie-mein-apartment-zerstoert-wird-mit-algorithmen-filtern-zwei-software-entwickler-aus-den-sozialen-medien-die-aktuellen-kriegsereignisse-heraus-ld.1675591" rel="noopener noreferrer" target="_blank">«Ich verfolge in Echtzeit, wie mein Apartment zerstört wird» – wie zwei Ukrainer minuziös den Krieg in ihrer Heimat aufzeichnen <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Neue Zürcher Zeitung — Visuals</span>
+                <a class="entry-title" href="https://www.nzz.ch/visuals/ich-verfolge-in-echtzeit-wie-mein-apartment-zerstoert-wird-mit-algorithmen-filtern-zwei-software-entwickler-aus-den-sozialen-medien-die-aktuellen-kriegsereignisse-heraus-ld.1675591" hreflang="de" rel="noopener noreferrer" target="_blank"><span lang="de">«Ich verfolge in Echtzeit, wie mein Apartment zerstört wird» – wie zwei Ukrainer minuziös den Krieg in ihrer Heimat aufzeichnen</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta"><span lang="de">Neue Zürcher Zeitung</span> — Visuals</span>
                 <p class="entry-desc" data-lang-text="en">Reporting on the Ukrainian developers behind Liveuamap and real-time open-source conflict verification.</p>
                 <p class="entry-desc" data-lang-text="de">Reportage über die Entwickler hinter Liveuamap und algorithmische Open-Source-Kriegsberichterstattung in Echtzeit.</p>
               </div>
-              <figure class="entry-thumb-figure">
+              <div class="entry-thumb-figure">
                 <a class="entry-thumb" href="https://www.nzz.ch/visuals/ich-verfolge-in-echtzeit-wie-mein-apartment-zerstoert-wird-mit-algorithmen-filtern-zwei-software-entwickler-aus-den-sozialen-medien-die-aktuellen-kriegsereignisse-heraus-ld.1675591" rel="noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
                   <img src="assets/img/teasers/nzz-1675591.jpg" alt="" width="640" height="360" loading="lazy">
                 </a>
-                <figcaption class="entry-thumb-credit">
+                <p class="entry-thumb-credit">
                   <span data-lang-text="en">Photo: Pierre Crom / Getty</span>
                   <span data-lang-text="de">Foto: Pierre Crom / Getty</span>
-                </figcaption>
-              </figure>
+                </p>
+              </div>
             </li>
           </ul>
           <div class="panel-footer">
-            <a href="https://www.nzz.ch/impressum/barnaby-skinner-ld.1585761" rel="noopener noreferrer" target="_blank">
+            <a href="https://www.nzz.ch/impressum/barnaby-skinner-ld.1585761" hreflang="de" rel="noopener noreferrer" target="_blank">
               <span data-lang-text="en">Archive on nzz.ch</span>
               <span data-lang-text="de">Autorenarchiv auf nzz.ch</span>
-              <span class="ext-arrow" aria-hidden="true">↗</span>
+              <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span>
             </a>
           </div>
         </div>
@@ -318,7 +311,7 @@
 
       <section class="tech-section" id="speaking" aria-labelledby="heading-speaking">
         <div class="section-rail">
-          <span class="section-index">02 | SPEAKING</span>
+          <span class="section-index" aria-hidden="true">02 | SPEAKING</span>
           <h2 class="section-label" id="heading-speaking">
             <span data-lang-text="en">Speaking</span>
             <span data-lang-text="de">Sprechen</span>
@@ -334,8 +327,8 @@
                 <span class="entry-tag">JURY</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://ai-media-award.com/jury-en/" rel="noopener noreferrer" target="_blank">AI Media Award — Jury Member <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">International Award for AI Content Creation</span>
+                <a class="entry-title" href="https://ai-media-award.com/jury-en/" rel="noopener noreferrer" target="_blank"><span data-lang-text="en">AI Media Award — Jury Member</span><span data-lang-text="de"><span lang="en">AI Media Award</span> — Jurymitglied</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" lang="en">International Award for AI Content Creation</span>
                 <p class="entry-desc" data-lang-text="en">Evaluating editorial and creative AI workflows while keeping journalistic judgement and accountability in human hands.</p>
                 <p class="entry-desc" data-lang-text="de">Jury-Mitglied für KI-gestützte Medienproduktion mit Fokus auf redaktionelle Qualität und menschliche Verantwortung.</p>
               </div>
@@ -346,8 +339,9 @@
                 <span class="entry-tag">FORUM</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://swissmediaforum.ch/speaker/barnaby-skinner/" rel="noopener noreferrer" target="_blank">Swiss Media Forum <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Lucerne, Switzerland</span>
+                <a class="entry-title" href="https://swissmediaforum.ch/speaker/barnaby-skinner/" rel="noopener noreferrer" target="_blank"><span lang="en">Swiss Media Forum</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" data-lang-text="en">Lucerne, Switzerland</span>
+                <span class="entry-meta" data-lang-text="de">Luzern, Schweiz</span>
                 <p class="entry-desc" data-lang-text="en">Recurring speaker and moderator on digital journalism, AI in newsrooms (2025), data context (2018, with Giannina Segnini), and television transformation (2015).</p>
                 <p class="entry-desc" data-lang-text="de">Wiederkehrender Referent und Moderator zu digitalem Journalismus, KI in Redaktionen (2025), Datenjournalismus (2018) und TV-Wandel (2015).</p>
               </div>
@@ -355,11 +349,12 @@
             <li class="entry-item">
               <div class="entry-aside">
                 <span class="entry-date">2024–</span>
-                <span class="entry-tag">ACADEMY</span>
+                <span class="entry-tag" lang="en">ACADEMY</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://www.nzz-academy.com/en/profile/barnaby-skinner" rel="noopener noreferrer" target="_blank">NZZ Academy — Faculty &amp; Executive Briefings <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Zurich</span>
+                <a class="entry-title" href="https://www.nzz-academy.com/en/profile/barnaby-skinner" rel="noopener noreferrer" target="_blank"><span lang="en">NZZ Academy — Faculty &amp; Executive Briefings</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" data-lang-text="en">Zurich</span>
+                <span class="entry-meta" data-lang-text="de">Zürich</span>
                 <p class="entry-desc" data-lang-text="en">Talks and executive sessions on technology, digital transformation, and newsroom AI strategy.</p>
                 <p class="entry-desc" data-lang-text="de">Vorträge und Executive-Briefings zu Technologie, digitaler Transformation und KI-Strategien in Medienhäusern.</p>
               </div>
@@ -367,13 +362,14 @@
             <li class="entry-item">
               <div class="entry-aside">
                 <span class="entry-date">2023</span>
-                <span class="entry-tag">LECTURE</span>
+                <span class="entry-tag" lang="en">LECTURE</span>
               </div>
               <div class="entry-main">
-                <span class="entry-title">Navigating the Impact of Mobile Technology on Journalism – Opportunities and Pitfalls</span>
-                <span class="entry-meta">FHNW Academy of Art and Design Basel — Technology, Ethics &amp; Design</span>
+                <span class="entry-title" lang="en">Navigating the Impact of Mobile Technology on Journalism – Opportunities and Pitfalls</span>
+                <span class="entry-meta" data-lang-text="en">FHNW Academy of Art and Design Basel — Technology, Ethics &amp; Design</span>
+                <span class="entry-meta" data-lang-text="de">HGK Basel FHNW — <span lang="en">Technology, Ethics &amp; Design</span></span>
                 <p class="entry-desc" data-lang-text="en">Public lecture hosted by the Institute Digital Communication Environments (IDCE) in Basel on 10 May 2023.</p>
-                <p class="entry-desc" data-lang-text="de">Öffentlicher Vortrag am Institute Digital Communication Environments (IDCE) der HGK Basel am 10. Mai 2023.</p>
+                <p class="entry-desc" data-lang-text="de">Öffentlicher Vortrag am <span lang="en">Institute Digital Communication Environments (IDCE)</span> der HGK Basel am 10. Mai 2023.</p>
               </div>
             </li>
             <li class="entry-item">
@@ -382,8 +378,9 @@
                 <span class="entry-tag">WEBINAR</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://data.europa.eu/en/academy" rel="noopener noreferrer" target="_blank">EU DataViz / data.europa.eu Academy: How to make your data easier to visualise <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Publications Office of the European Union</span>
+                <a class="entry-title" href="https://data.europa.eu/en/academy" rel="noopener noreferrer" target="_blank"><span lang="en">EU DataViz / data.europa.eu Academy: How to make your data easier to visualise</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" data-lang-text="en">Publications Office of the European Union</span>
+                <span class="entry-meta" data-lang-text="de">Amt für Veröffentlichungen der Europäischen Union</span>
                 <p class="entry-desc" data-lang-text="en">Webinar examining pandemic data repositories and nine practical recommendations for public-sector data sharing.</p>
                 <p class="entry-desc" data-lang-text="de">Webinar über Daten-Repositories während der Pandemie und neun Leitlinien für offene Behördendaten.</p>
               </div>
@@ -394,8 +391,9 @@
                 <span class="entry-tag">PANEL</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://webmemo.ch/medien/zukunft-journalismus-tages-anzeiger-gdi-zhaw" rel="noopener noreferrer" target="_blank">Die Zukunft des Journalismus <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Tamedia New Media Session — Zurich</span>
+                <a class="entry-title" href="https://webmemo.ch/medien/zukunft-journalismus-tages-anzeiger-gdi-zhaw" hreflang="de" rel="noopener noreferrer" target="_blank"><span lang="de">Die Zukunft des Journalismus</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" data-lang-text="en">Tamedia New Media Session — Zurich</span>
+                <span class="entry-meta" data-lang-text="de"><span lang="en">Tamedia New Media Session</span> — Zürich</span>
                 <p class="entry-desc" data-lang-text="en">Panel discussion on the future of digital journalism alongside GDI and ZHAW researchers.</p>
                 <p class="entry-desc" data-lang-text="de">Podiumsdiskussion zur Zukunft des digitalen Journalismus mit Vertreterinnen und Vertretern von GDI und ZHAW.</p>
               </div>
@@ -406,7 +404,7 @@
 
       <section class="tech-section" id="analysing" aria-labelledby="heading-analysing">
         <div class="section-rail">
-          <span class="section-index">03 | ANALYSING</span>
+          <span class="section-index" aria-hidden="true">03 | ANALYSING</span>
           <h2 class="section-label" id="heading-analysing">
             <span data-lang-text="en">Analysing</span>
             <span data-lang-text="de">Analysieren</span>
@@ -422,8 +420,8 @@
                 <span class="entry-tag">PYTHON</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://github.com/barjacks/swiss-asylum-judges" rel="noopener noreferrer" target="_blank">Biased Swiss Judges — Scraping &amp; Analysing 30,000 Court Verdicts <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Tamedia Data Journalism / GitHub</span>
+                <a class="entry-title" href="https://github.com/barjacks/swiss-asylum-judges" rel="noopener noreferrer" target="_blank"><span lang="en">Biased Swiss Judges — Scraping &amp; Analysing 30,000 Court Verdicts</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" lang="en">Tamedia Data Journalism / GitHub</span>
                 <p class="entry-desc" data-lang-text="en">Scraped and statistically analysed 30,000 deportation appeal rulings from the Swiss Federal Administrative Court (BVGer) since 2007 using Python and pandas.</p>
                 <p class="entry-desc" data-lang-text="de">Scraping und statistische Auswertung von 30'000 Asyl-Beschwerdeurteilen des Bundesverwaltungsgerichts seit 2007 mit Python und pandas.</p>
               </div>
@@ -431,11 +429,11 @@
             <li class="entry-item">
               <div class="entry-aside">
                 <span class="entry-date">2017</span>
-                <span class="entry-tag">SCRAPER</span>
+                <span class="entry-tag" lang="en">SCRAPER</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://github.com/barjacks/WannaCryBitcoinScraper" rel="noopener noreferrer" target="_blank">WannaCry Bitcoin Ransom Tracker <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Tages-Anzeiger / GitHub</span>
+                <a class="entry-title" href="https://github.com/barjacks/WannaCryBitcoinScraper" rel="noopener noreferrer" target="_blank"><span lang="en">WannaCry Bitcoin Ransom Tracker</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta"><span lang="de">Tages-Anzeiger</span> / GitHub</span>
                 <p class="entry-desc" data-lang-text="en">Automated scraper monitoring the three WannaCry ransomware Bitcoin addresses to quantify payments in real time.</p>
                 <p class="entry-desc" data-lang-text="de">Automatisierter Scraper zur Echtzeit-Analyse der drei Bitcoin-Adressen der WannaCry-Erpressungskampagne.</p>
               </div>
@@ -446,7 +444,7 @@
                 <span class="entry-tag">API</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://github.com/barjacks/obike" rel="noopener noreferrer" target="_blank">oBike Zurich API Analysis <span class="ext-arrow" aria-hidden="true">↗</span></a>
+                <a class="entry-title" href="https://github.com/barjacks/obike" rel="noopener noreferrer" target="_blank"><span lang="en">oBike Zurich API Analysis</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
                 <span class="entry-meta">GitHub</span>
                 <p class="entry-desc" data-lang-text="en">Reverse-engineering and spatial-temporal analysis of oBike’s open bike-sharing fleet API upon its 2017 launch in Zurich.</p>
                 <p class="entry-desc" data-lang-text="de">Analyse der offenen API von oBike zur Untersuchung der Flottenverteilung beim Start in Zürich im Sommer 2017.</p>
@@ -458,7 +456,7 @@
                 <span class="entry-tag">SQL</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://github.com/barjacks/googleinfringements" rel="noopener noreferrer" target="_blank">Google Content Removal Requests (107M+ Rows) <span class="ext-arrow" aria-hidden="true">↗</span></a>
+                <a class="entry-title" href="https://github.com/barjacks/googleinfringements" rel="noopener noreferrer" target="_blank"><span lang="en">Google Content Removal Requests (107M+ Rows)</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
                 <span class="entry-meta">GitHub</span>
                 <p class="entry-desc" data-lang-text="en">Large-scale PostgreSQL analysis of over 107 million domain rows from Google’s copyright removal transparency dataset.</p>
                 <p class="entry-desc" data-lang-text="de">Grossdaten-Analyse von über 107 Millionen Datensätzen zu Löschanfragen aus dem Transparenzbericht von Google.</p>
@@ -470,8 +468,8 @@
                 <span class="entry-tag">OPENDATA</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://opendata.ch/about/" rel="noopener noreferrer" target="_blank">Opendata.ch — Co-Founder <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Open Knowledge Switzerland</span>
+                <a class="entry-title" href="https://opendata.ch/about/" rel="noopener noreferrer" target="_blank"><span data-lang-text="en">Opendata.ch — Co-Founder</span><span data-lang-text="de">Opendata.ch — Mitgründer</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" lang="en">Open Knowledge Switzerland</span>
                 <p class="entry-desc" data-lang-text="en">Co-founded the Swiss chapter of the Open Knowledge Network to champion open government data and civic data literacy.</p>
                 <p class="entry-desc" data-lang-text="de">Mitgründer des Schweizer Chapters der Open-Knowledge-Bewegung für offene Behördendaten und Datentransparenz.</p>
               </div>
@@ -481,7 +479,7 @@
             <a href="https://github.com/barjacks" rel="noopener noreferrer" target="_blank">
               <span data-lang-text="en">Repositories on github.com/barjacks</span>
               <span data-lang-text="de">Repositories auf github.com/barjacks</span>
-              <span class="ext-arrow" aria-hidden="true">↗</span>
+              <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span>
             </a>
           </div>
         </div>
@@ -489,7 +487,7 @@
 
       <section class="tech-section" id="visualising" aria-labelledby="heading-visualising">
         <div class="section-rail">
-          <span class="section-index">04 | VISUALISING</span>
+          <span class="section-index" aria-hidden="true">04 | VISUALISING</span>
           <h2 class="section-label" id="heading-visualising">
             <span data-lang-text="en">Visualising</span>
             <span data-lang-text="de">Visualisieren</span>
@@ -505,8 +503,8 @@
                 <span class="entry-tag">NZZ VISUALS</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://www.nzz.ch/visuals" rel="noopener noreferrer" target="_blank">NZZ Visuals — Department Leadership <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Neue Zürcher Zeitung</span>
+                <a class="entry-title" href="https://www.nzz.ch/visuals" hreflang="de" rel="noopener noreferrer" target="_blank"><span data-lang-text="en">NZZ Visuals — Department Leadership</span><span data-lang-text="de">NZZ Visuals — Ressortleitung</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" lang="de">Neue Zürcher Zeitung</span>
                 <p class="entry-desc" data-lang-text="en">Built and led NZZ’s interdisciplinary Visuals department uniting data journalism, graphics, editorial tech, and OSINT, scaling modular scrollytelling across daily news.</p>
                 <p class="entry-desc" data-lang-text="de">Leitung des interdisziplinären Ressorts Visuals (Datenjournalismus, Grafik, Editorial Tech und OSINT) sowie Ausbau modularer Scrollytelling-Formate.</p>
               </div>
@@ -514,23 +512,23 @@
             <li class="entry-item entry-item--has-thumb">
               <div class="entry-aside">
                 <span class="entry-date">2022</span>
-                <span class="entry-tag">MAPS</span>
+                <span class="entry-tag" lang="en">MAPS</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://www.nzz.ch/visuals/ich-verfolge-in-echtzeit-wie-mein-apartment-zerstoert-wird-mit-algorithmen-filtern-zwei-software-entwickler-aus-den-sozialen-medien-die-aktuellen-kriegsereignisse-heraus-ld.1675591" rel="noopener noreferrer" target="_blank">Real-Time OSINT Mapping of the War in Ukraine <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Neue Zürcher Zeitung — Visuals</span>
+                <a class="entry-title" href="https://www.nzz.ch/visuals/ich-verfolge-in-echtzeit-wie-mein-apartment-zerstoert-wird-mit-algorithmen-filtern-zwei-software-entwickler-aus-den-sozialen-medien-die-aktuellen-kriegsereignisse-heraus-ld.1675591" hreflang="de" rel="noopener noreferrer" target="_blank"><span data-lang-text="en">Real-Time OSINT Mapping of the War in Ukraine</span><span data-lang-text="de">OSINT-Echtzeitkartierung des Krieges in der Ukraine</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta"><span lang="de">Neue Zürcher Zeitung</span> — Visuals</span>
                 <p class="entry-desc" data-lang-text="en">Visual investigation into how geolocation, social media streams, and map interfaces turn fragmented conflict data into verifiable reporting.</p>
                 <p class="entry-desc" data-lang-text="de">Visuelle Recherche darüber, wie Geolokalisierung und Karteninterfaces fragmentierte Social-Media-Daten in nachprüfbare Berichterstattung übersetzen.</p>
               </div>
-              <figure class="entry-thumb-figure">
+              <div class="entry-thumb-figure">
                 <a class="entry-thumb" href="https://www.nzz.ch/visuals/ich-verfolge-in-echtzeit-wie-mein-apartment-zerstoert-wird-mit-algorithmen-filtern-zwei-software-entwickler-aus-den-sozialen-medien-die-aktuellen-kriegsereignisse-heraus-ld.1675591" rel="noopener noreferrer" target="_blank" tabindex="-1" aria-hidden="true">
                   <img src="assets/img/teasers/nzz-1675591.jpg" alt="" width="640" height="360" loading="lazy">
                 </a>
-                <figcaption class="entry-thumb-credit">
+                <p class="entry-thumb-credit">
                   <span data-lang-text="en">Photo: Pierre Crom / Getty</span>
                   <span data-lang-text="de">Foto: Pierre Crom / Getty</span>
-                </figcaption>
-              </figure>
+                </p>
+              </div>
             </li>
             <li class="entry-item">
               <div class="entry-aside">
@@ -538,7 +536,7 @@
                 <span class="entry-tag">BAKER</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://github.com/barjacks/my-first-visual-story" rel="noopener noreferrer" target="_blank">Visual Story Engineering (Baker Static Workflow) <span class="ext-arrow" aria-hidden="true">↗</span></a>
+                <a class="entry-title" href="https://github.com/barjacks/my-first-visual-story" rel="noopener noreferrer" target="_blank"><span lang="en">Visual Story Engineering (Baker Static Workflow)</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
                 <span class="entry-meta">GitHub</span>
                 <p class="entry-desc" data-lang-text="en">Explorations in reproducible static visual-story templates inspired by the Los Angeles Times Baker architecture.</p>
                 <p class="entry-desc" data-lang-text="de">Experimente mit reproduzierbaren statischen Visual-Story-Templates nach dem Vorbild des Baker-Frameworks der Los Angeles Times.</p>
@@ -550,7 +548,7 @@
 
       <section class="tech-section" id="training" aria-labelledby="heading-training">
         <div class="section-rail">
-          <span class="section-index">05 | TRAINING</span>
+          <span class="section-index" aria-hidden="true">05 | TRAINING</span>
           <h2 class="section-label" id="heading-training">
             <span data-lang-text="en">Training</span>
             <span data-lang-text="de">Ausbildung</span>
@@ -566,8 +564,8 @@
                 <span class="entry-tag">HWZ</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://fh-hwz.ch/de/weiterbildung/cas/cas-ai-management-hwz" rel="noopener noreferrer" target="_blank">CAS AI Management HWZ <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">HWZ – Hochschule für Wirtschaft Zürich</span>
+                <a class="entry-title" href="https://fh-hwz.ch/de/weiterbildung/cas/cas-ai-management-hwz" hreflang="de" rel="noopener noreferrer" target="_blank">CAS AI Management HWZ <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta">HWZ – <span lang="de">Hochschule für Wirtschaft Zürich</span></span>
                 <p class="entry-desc" data-lang-text="en">Teaching a dedicated full-day module in the AI Management curriculum on AI strategy, governance, and practical workflows.</p>
                 <p class="entry-desc" data-lang-text="de">Dozent für einen Kurstag im Curriculum AI Management zu KI-Strategie, Governance und praktischen Workflows.</p>
               </div>
@@ -578,9 +576,10 @@
                 <span class="entry-tag">MAZ</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://www.maz.ch/home" rel="noopener noreferrer" target="_blank">MAZ — Co-Head of Data Journalism &amp; CAS Lecturer <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">MAZ – Die Schweizer Journalistenschule, Lucerne</span>
-                <p class="entry-desc" data-lang-text="en">Co-led the data journalism curriculum and taught in the Certificate of Advanced Studies (CAS Datenjournalismus) and AI newsroom seminars.</p>
+                <a class="entry-title" href="https://www.maz.ch/home" hreflang="de" rel="noopener noreferrer" target="_blank"><span data-lang-text="en">MAZ — Co-Head of Data Journalism &amp; CAS Lecturer</span><span data-lang-text="de">MAZ — Co-Leiter Datenjournalismus &amp; CAS-Dozent</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" data-lang-text="en">MAZ – <span lang="de">Die Schweizer Journalistenschule</span>, Lucerne</span>
+                <span class="entry-meta" data-lang-text="de">MAZ – Die Schweizer Journalistenschule, Luzern</span>
+                <p class="entry-desc" data-lang-text="en">Co-led the data journalism curriculum and taught in the Certificate of Advanced Studies (CAS <span lang="de">Datenjournalismus</span>) and AI newsroom seminars.</p>
                 <p class="entry-desc" data-lang-text="de">Co-Leiter für den Bereich Datenjournalismus am MAZ sowie Dozent im CAS Datenjournalismus und in KI-Redaktionsseminaren.</p>
               </div>
             </li>
@@ -590,20 +589,22 @@
                 <span class="entry-tag">CAR</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://github.com/barjacks/dataharvest" rel="noopener noreferrer" target="_blank">Dataharvest — Python Scraping &amp; CAR Workshops <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">Mechelen, Belgium — GitHub</span>
+                <a class="entry-title" href="https://github.com/barjacks/dataharvest" rel="noopener noreferrer" target="_blank"><span lang="en">Dataharvest — Python Scraping &amp; CAR Workshops</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" data-lang-text="en">Mechelen, Belgium — GitHub</span>
+                <span class="entry-meta" data-lang-text="de">Mechelen, Belgien — GitHub</span>
                 <p class="entry-desc" data-lang-text="en">Hands-on Computer-Assisted Reporting training teaching European investigative journalists HTML scraping with Requests and BeautifulSoup.</p>
-                <p class="entry-desc" data-lang-text="de">Praxis-Workshops zu Computer-Assisted Reporting und Web-Scraping mit Python (Requests und BeautifulSoup) für investigative Journalistinnen.</p>
+                <p class="entry-desc" data-lang-text="de">Praxis-Workshops zu <span lang="en">Computer-Assisted Reporting</span> und Web-Scraping mit Python (Requests und BeautifulSoup) für investigative Journalistinnen.</p>
               </div>
             </li>
             <li class="entry-item">
               <div class="entry-aside">
                 <span class="entry-date">2017</span>
-                <span class="entry-tag">COURSE</span>
+                <span class="entry-tag" lang="en">COURSE</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://github.com/barjacks/pythonrecherche" rel="noopener noreferrer" target="_blank">Python für investigative Recherchen <span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="entry-meta">12-Week Evening Course — GitHub</span>
+                <a class="entry-title" href="https://github.com/barjacks/pythonrecherche" hreflang="de" rel="noopener noreferrer" target="_blank"><span lang="de">Python für investigative Recherchen</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
+                <span class="entry-meta" data-lang-text="en">12-Week Evening Course — GitHub</span>
+                <span class="entry-meta" data-lang-text="de">12-wöchiger Abendkurs — GitHub</span>
                 <p class="entry-desc" data-lang-text="en">Twelve-week curriculum guiding journalists from zero code to programmatic data acquisition, analysis, and verification.</p>
                 <p class="entry-desc" data-lang-text="de">Zwölfwöchiger Abendkurs für Journalistinnen und Journalisten zum Einstieg in programmatische Recherche und Datenanalyse mit Python.</p>
               </div>
@@ -614,7 +615,7 @@
                 <span class="entry-tag">CI / CD</span>
               </div>
               <div class="entry-main">
-                <a class="entry-title" href="https://github.com/barjacks/gobigwithgithubactions_nicar" rel="noopener noreferrer" target="_blank">NICAR — Automating Data Journalism with GitHub Actions <span class="ext-arrow" aria-hidden="true">↗</span></a>
+                <a class="entry-title" href="https://github.com/barjacks/gobigwithgithubactions_nicar" rel="noopener noreferrer" target="_blank"><span lang="en">NICAR — Automating Data Journalism with GitHub Actions</span> <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span></a>
                 <span class="entry-meta">GitHub</span>
                 <p class="entry-desc" data-lang-text="en">Workshop repository demonstrating serverless scraping and scheduled data pipelines using GitHub Actions.</p>
                 <p class="entry-desc" data-lang-text="de">Workshop-Repository zur Automatisierung von Scraping- und Datenpipelines für Redaktionen mittels GitHub Actions.</p>
@@ -626,8 +627,8 @@
                 <span class="entry-tag">COLUMBIA</span>
               </div>
               <div class="entry-main">
-                <span class="entry-title">The Lede Program in Data Journalism</span>
-                <span class="entry-meta">Columbia Graduate School of Journalism, New York</span>
+                <span class="entry-title" lang="en">The Lede Program in Data Journalism</span>
+                <span class="entry-meta" lang="en">Columbia Graduate School of Journalism, New York</span>
                 <p class="entry-desc" data-lang-text="en">Intensive training in programming, databases, scraping, and computational storytelling.</p>
                 <p class="entry-desc" data-lang-text="de">Intensivprogramm für Datenjournalismus, Programmierung, Datenbanken und computergestützte Recherche.</p>
               </div>

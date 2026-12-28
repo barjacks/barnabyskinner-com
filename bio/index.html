@@ -3,92 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Bio — Barnaby Skinner</title>
   <meta name="description" content="Biography of Barnaby Skinner — Deputy Editor-in-Chief at Neue Zürcher Zeitung (NZZ). Bilingual EN / DE.">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
-  <script>
-    (function () {
-      try {
-        var q = new URLSearchParams(window.location.search).get('lang');
-        var stored = window.localStorage.getItem('bs_lang');
-        var nav = (navigator.language || '').toLowerCase();
-        var lang = (q === 'en' || q === 'de') ? q : ((stored === 'en' || stored === 'de') ? stored : (nav.indexOf('de') === 0 ? 'de' : 'en'));
-        document.documentElement.dataset.lang = lang;
-        document.documentElement.lang = lang;
-      } catch (_) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=9">
-  <script defer src="../assets/js/site.js"></script>
+  <script src="../assets/js/lang-init.js?v=2"></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=13">
+  <script defer src="../assets/js/site.js?v=2"></script>
 </head>
 <body>
-  <div class="topbar-wrap">
-    <nav class="topbar" aria-label="Site navigation">
+  <a class="skip-link" href="#main-content">
+    <span data-lang-text="en">Skip to main content</span>
+    <span data-lang-text="de">Zum Hauptinhalt springen</span>
+  </a>
+
+  <header class="topbar-wrap">
+    <div class="topbar">
       <a class="site-brand" href="../index.html" data-nav-link>
         <span class="brand-mark" aria-hidden="true">+</span>
         <span>Barnaby Skinner</span>
       </a>
       <div class="topbar-right">
-        <div class="site-nav">
+        <nav class="site-nav" aria-label="Primary navigation" data-aria-label-en="Primary navigation" data-aria-label-de="Hauptnavigation">
           <a href="../index.html" data-nav-link>
-            <span class="nav-idx">01</span>
+            <span class="nav-idx" aria-hidden="true">01</span>
             <span data-lang-text="en">Home</span>
             <span data-lang-text="de">Start</span>
           </a>
           <a href="index.html" aria-current="page" data-nav-link>
-            <span class="nav-idx">02</span>
+            <span class="nav-idx" aria-hidden="true">02</span>
             <span>Bio</span>
           </a>
           <a href="../contact/index.html" data-nav-link>
-            <span class="nav-idx">03</span>
+            <span class="nav-idx" aria-hidden="true">03</span>
             <span data-lang-text="en">Contact</span>
             <span data-lang-text="de">Kontakt</span>
           </a>
-        </div>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-set-lang="de" aria-pressed="false">DE</button>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language" data-aria-label-en="Language" data-aria-label-de="Sprache">
+          <button type="button" class="lang-btn" data-set-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
         </div>
       </div>
       <div class="topbar-avatar" aria-hidden="true">
         <img src="../assets/img/barnaby-skinner.jpg" alt="" width="76" height="76">
       </div>
-    </nav>
-  </div>
+    </div>
+  </header>
 
   <div class="page">
-    <header class="page-header">
-      <div class="page-header-text">
-        <p class="hero-eyebrow">
-          <span><span class="status-dot" aria-hidden="true"></span>02 | BIOGRAPHY</span>
-          <span>EN / DE</span>
-        </p>
-        <h1 class="page-title">Bio</h1>
-        <p class="page-lead" data-lang-text="en">Journalist, data journalism pioneer, and media executive based in Zurich.</p>
-        <p class="page-lead" data-lang-text="de">Journalist, Datenjournalismus-Pionier und Medienmanager in Zürich.</p>
-      </div>
-
-      <div class="bio-lang-control">
-        <span class="bio-lang-caption" data-lang-text="en">Language</span>
-        <span class="bio-lang-caption" data-lang-text="de">Sprache</span>
-        <div class="lang-switch" role="group" aria-label="Bio language">
-          <button type="button" class="lang-btn lang-btn--wide" data-set-lang="en" aria-pressed="true">English</button>
-          <button type="button" class="lang-btn lang-btn--wide" data-set-lang="de" aria-pressed="false">Deutsch</button>
+    <main id="main-content" tabindex="-1">
+      <header class="page-header">
+        <div class="page-header-text">
+          <p class="hero-eyebrow" aria-hidden="true">
+            <span><span class="status-dot" aria-hidden="true"></span>02 | BIOGRAPHY</span>
+            <span>EN / DE</span>
+          </p>
+          <h1 class="page-title">Bio</h1>
+          <p class="page-lead" data-lang-text="en">Journalist, data journalism pioneer, and media executive based in Zurich.</p>
+          <p class="page-lead" data-lang-text="de">Journalist, Datenjournalismus-Pionier und Medienmanager in Zürich.</p>
         </div>
-      </div>
-    </header>
 
-    <main>
+        <div class="bio-lang-control">
+          <span class="bio-lang-caption" data-lang-text="en">Language</span>
+          <span class="bio-lang-caption" data-lang-text="de">Sprache</span>
+          <div class="lang-switch" role="group" aria-label="Language" data-aria-label-en="Language" data-aria-label-de="Sprache">
+            <button type="button" class="lang-btn lang-btn--wide" data-set-lang="en" lang="en" aria-pressed="true">English</button>
+            <button type="button" class="lang-btn lang-btn--wide" data-set-lang="de" lang="de" aria-pressed="false">Deutsch</button>
+          </div>
+        </div>
+      </header>
+
       <div class="bio-dossier">
-        <aside class="bio-aside">
+        <aside class="bio-aside" aria-label="Profile summary" data-aria-label-en="Profile summary" data-aria-label-de="Kurzprofil">
           <figure class="bio-portrait">
-            <div class="bio-portrait-head">
+            <div class="bio-portrait-head" aria-hidden="true">
               <span>FIG. 01 | PORTRAIT</span>
               <span>400×400</span>
             </div>
-            <img src="../assets/img/barnaby-skinner.jpg" alt="Portrait of Barnaby Skinner (clean-shaven)" width="400" height="400">
+            <img src="../assets/img/barnaby-skinner.jpg" alt="Portrait of Barnaby Skinner" data-alt-en="Portrait of Barnaby Skinner" data-alt-de="Porträt von Barnaby Skinner" width="400" height="400">
             <figcaption>
               <span>Barnaby Skinner — ZH</span>
               <span class="portrait-credit" data-lang-text="en">Photo: KEYSTONE / Gaëtan Bally</span>
@@ -125,19 +121,19 @@
         </aside>
 
         <div class="bio-body">
-          <div data-lang-text="en">
+          <div data-lang-text="en" lang="en">
             <p>
               Barnaby Skinner is a British-Swiss journalist and media executive. Born in 1974 in Newport, Great Britain, and raised in Basel, he studied modern history at the University of Basel with a focus on the history of technology and industrialisation.
             </p>
             <p>
-              Since September 2024, he serves as Deputy Editor-in-Chief (Technology &amp; Development) at the <em>Neue Zürcher Zeitung</em> (NZZ), leading newsroom innovation, new digital formats, and the editorial integration of artificial intelligence. From 2020 to 2024, he headed NZZ’s multidisciplinary Visuals department, uniting data journalism, graphics, editorial tech, and OSINT.
+              Since September 2024, he serves as Deputy Editor-in-Chief (Technology &amp; Development) at the <em lang="de">Neue Zürcher Zeitung</em> (NZZ), leading newsroom innovation, new digital formats, and the editorial integration of artificial intelligence. From 2020 to 2024, he headed NZZ’s multidisciplinary Visuals department, uniting data journalism, graphics, editorial tech, and OSINT.
             </p>
             <p>
-              Previously, he built and led the data journalism team at Tamedia (2016–2020) after completing the Lede Program at Columbia Graduate School of Journalism in 2016, spent nearly a decade reporting on technology and Silicon Valley for <em>SonntagsZeitung</em> and <em>Tages-Anzeiger</em>, edited <em>news.ch</em>, and began his career as a local reporter at <em>The Daily Star</em> in Beirut. He is a co-founder of Opendata.ch, former Co-Head of Data Journalism at MAZ, has served as President of Keystone-SDA’s Groupe de Réflexion since November 2025, and joined the Board of Directors of LivingDocs AG in August 2026.
+              Previously, he built and led the data journalism team at Tamedia (2016–2020) after completing the Lede Program at Columbia Graduate School of Journalism in 2016, spent nearly a decade reporting on technology and Silicon Valley for <em lang="de">SonntagsZeitung</em> and <em lang="de">Tages-Anzeiger</em>, edited <em>news.ch</em>, and began his career as a local reporter at <em>The Daily Star</em> in Beirut. He is a co-founder of Opendata.ch, former Co-Head of Data Journalism at MAZ, has served as President of Keystone-SDA’s <span lang="fr">Groupe de Réflexion</span> since November 2025, and joined the Board of Directors of LivingDocs AG in August 2026.
             </p>
           </div>
 
-          <div data-lang-text="de">
+          <div data-lang-text="de" lang="de">
             <p>
               Barnaby Skinner ist ein britisch-schweizerischer Journalist und Medienmanager. 1974 in Newport (Grossbritannien) geboren und in Basel aufgewachsen, studierte er Allgemeine Moderne Geschichte an der Universität Basel mit Schwerpunkt Technologiegeschichte und Industrialisierung.
             </p>
@@ -145,7 +141,7 @@
               Seit September 2024 ist er stellvertretender Chefredaktor (Technologie und Entwicklung) der <em>Neuen Zürcher Zeitung</em> (NZZ) und verantwortet dort digitale Erzählformen, redaktionelle Innovation sowie den Einsatz künstlicher Intelligenz. Von 2020 bis 2024 leitete er das NZZ-Ressort Visuals mit den Teams für Datenjournalismus, Grafik, Editorial Tech und OSINT.
             </p>
             <p>
-              Zuvor baute er nach dem Lede Program an der Columbia Graduate School of Journalism (2016) das Datenjournalismus-Team bei Tamedia auf (2016–2020), berichtete fast ein Jahrzehnt als Technologiereporter über das Silicon Valley für die <em>SonntagsZeitung</em> und den <em>Tages-Anzeiger</em>, war Chefredaktor von <em>news.ch</em> und begann seine Laufbahn als Lokalreporter bei <em>The Daily Star</em> in Beirut. Er ist Mitgründer von Opendata.ch, war Co-Leiter Datenjournalismus am MAZ, präsidiert seit November 2025 die Groupe de Réflexion von Keystone-SDA und ist seit August 2026 Mitglied des Verwaltungsrats der LivingDocs AG.
+              Zuvor baute er nach dem <span lang="en">Lede Program</span> an der <span lang="en">Columbia Graduate School of Journalism</span> (2016) das Datenjournalismus-Team bei Tamedia auf (2016–2020), berichtete fast ein Jahrzehnt als Technologiereporter über das Silicon Valley für die <em>SonntagsZeitung</em> und den <em>Tages-Anzeiger</em>, war Chefredaktor von <em>news.ch</em> und begann seine Laufbahn als Lokalreporter bei <em lang="en">The Daily Star</em> in Beirut. Er ist Mitgründer von Opendata.ch, war Co-Leiter Datenjournalismus am MAZ, präsidiert seit November 2025 die <span lang="fr">Groupe de Réflexion</span> von Keystone-SDA und ist seit August 2026 Mitglied des Verwaltungsrats der LivingDocs AG.
             </p>
           </div>
         </div>
@@ -153,7 +149,7 @@
 
       <section class="tech-section" aria-labelledby="heading-milestones">
         <div class="section-rail">
-          <span class="section-index">01 | TIMELINE</span>
+          <span class="section-index" aria-hidden="true">01 | TIMELINE</span>
           <h2 class="section-label" id="heading-milestones">
             <span data-lang-text="en">Milestones</span>
             <span data-lang-text="de">Stationen</span>
@@ -166,7 +162,7 @@
             <li class="entry-item">
               <div class="entry-aside">
                 <span class="entry-date">2026–</span>
-                <span class="entry-tag">BOARD</span>
+                <span class="entry-tag" lang="en">BOARD</span>
               </div>
               <div class="entry-main">
                 <span class="entry-title" data-lang-text="en">Board of Directors (since August 2026)</span>
@@ -177,11 +173,11 @@
             <li class="entry-item">
               <div class="entry-aside">
                 <span class="entry-date">2025–</span>
-                <span class="entry-tag">MANDATE</span>
+                <span class="entry-tag" lang="en">MANDATE</span>
               </div>
               <div class="entry-main">
-                <span class="entry-title" data-lang-text="en">President, Groupe de Réflexion</span>
-                <span class="entry-title" data-lang-text="de">Präsident, Groupe de Réflexion</span>
+                <span class="entry-title" data-lang-text="en">President, <span lang="fr">Groupe de Réflexion</span></span>
+                <span class="entry-title" data-lang-text="de">Präsident, <span lang="fr">Groupe de Réflexion</span></span>
                 <span class="entry-meta">Keystone-SDA</span>
               </div>
             </li>
@@ -193,7 +189,7 @@
               <div class="entry-main">
                 <span class="entry-title" data-lang-text="en">Deputy Editor-in-Chief (Technology &amp; Development)</span>
                 <span class="entry-title" data-lang-text="de">Stellvertretender Chefredaktor (Technologie &amp; Entwicklung)</span>
-                <span class="entry-meta">Neue Zürcher Zeitung</span>
+                <span class="entry-meta" lang="de">Neue Zürcher Zeitung</span>
               </div>
             </li>
             <li class="entry-item">
@@ -204,7 +200,7 @@
               <div class="entry-main">
                 <span class="entry-title" data-lang-text="en">Head of Visuals</span>
                 <span class="entry-title" data-lang-text="de">Ressortleiter Visuals</span>
-                <span class="entry-meta">Neue Zürcher Zeitung</span>
+                <span class="entry-meta" lang="de">Neue Zürcher Zeitung</span>
               </div>
             </li>
             <li class="entry-item">
@@ -215,7 +211,7 @@
               <div class="entry-main">
                 <span class="entry-title" data-lang-text="en">Co-Head of Data Journalism</span>
                 <span class="entry-title" data-lang-text="de">Co-Leiter Datenjournalismus</span>
-                <span class="entry-meta">MAZ – Die Schweizer Journalistenschule</span>
+                <span class="entry-meta">MAZ – <span lang="de">Die Schweizer Journalistenschule</span></span>
               </div>
             </li>
             <li class="entry-item">
@@ -235,14 +231,14 @@
                 <span class="entry-tag">NYC</span>
               </div>
               <div class="entry-main">
-                <span class="entry-title">Lede Program</span>
-                <span class="entry-meta">Columbia Graduate School of Journalism</span>
+                <span class="entry-title" lang="en">Lede Program</span>
+                <span class="entry-meta" lang="en">Columbia Graduate School of Journalism</span>
               </div>
             </li>
             <li class="entry-item">
               <div class="entry-aside">
                 <span class="entry-date">2011–</span>
-                <span class="entry-tag">OPEN DATA</span>
+                <span class="entry-tag" lang="en">OPEN DATA</span>
               </div>
               <div class="entry-main">
                 <span class="entry-title" data-lang-text="en">Co-Founder</span>
@@ -253,18 +249,18 @@
             <li class="entry-item">
               <div class="entry-aside">
                 <span class="entry-date">2006–2015</span>
-                <span class="entry-tag">TECH</span>
+                <span class="entry-tag" lang="en">TECH</span>
               </div>
               <div class="entry-main">
                 <span class="entry-title" data-lang-text="en">Technology Reporter</span>
                 <span class="entry-title" data-lang-text="de">Technologiereporter</span>
-                <span class="entry-meta">SonntagsZeitung &amp; Tages-Anzeiger</span>
+                <span class="entry-meta" lang="de">SonntagsZeitung &amp; Tages-Anzeiger</span>
               </div>
             </li>
             <li class="entry-item">
               <div class="entry-aside">
                 <span class="entry-date">2002–2006</span>
-                <span class="entry-tag">NEWS</span>
+                <span class="entry-tag" lang="en">NEWS</span>
               </div>
               <div class="entry-main">
                 <span class="entry-title" data-lang-text="en">Editor-in-Chief</span>
@@ -280,7 +276,7 @@
               <div class="entry-main">
                 <span class="entry-title" data-lang-text="en">Local Reporter</span>
                 <span class="entry-title" data-lang-text="de">Lokalreporter</span>
-                <span class="entry-meta">The Daily Star</span>
+                <span class="entry-meta" lang="en">The Daily Star</span>
               </div>
             </li>
           </ul>
@@ -289,7 +285,7 @@
 
       <section class="tech-section" id="press-photo" aria-labelledby="heading-press-photo">
         <div class="section-rail">
-          <span class="section-index">02 | PRESS PHOTO</span>
+          <span class="section-index" aria-hidden="true">02 | PRESS PHOTO</span>
           <h2 class="section-label" id="heading-press-photo">
             <span data-lang-text="en">Press Photo</span>
             <span data-lang-text="de">Pressebild</span>
@@ -300,12 +296,12 @@
 
         <div class="press-photo-card">
           <div class="press-photo-thumb">
-            <div class="bio-portrait-head">
+            <div class="bio-portrait-head" aria-hidden="true">
               <span>FIG. 02 | ST. GALLEN</span>
               <span>2000×1333</span>
             </div>
-            <a class="press-photo-preview" href="../assets/img/barnaby-skinner-st-gallen-symposium-2025.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution photo: Barnaby Skinner, St. Gallen Symposium 2025">
-              <img src="../assets/img/barnaby-skinner-st-gallen-symposium-2025-thumb.jpg" alt="Barnaby Skinner on stage at the St. Gallen Symposium, 2025" width="600" height="400" loading="lazy">
+            <a class="press-photo-preview" href="../assets/img/barnaby-skinner-st-gallen-symposium-2025.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-resolution photo: Barnaby Skinner, St. Gallen Symposium 2025 (opens in new tab)" data-aria-label-en="Open full-resolution photo: Barnaby Skinner, St. Gallen Symposium 2025 (opens in new tab)" data-aria-label-de="Foto in voller Auflösung öffnen: Barnaby Skinner, St. Gallen Symposium 2025 (öffnet in neuem Tab)">
+              <img src="../assets/img/barnaby-skinner-st-gallen-symposium-2025-thumb.jpg" alt="Barnaby Skinner on stage at the St. Gallen Symposium, 2025" data-alt-en="Barnaby Skinner on stage at the St. Gallen Symposium, 2025" data-alt-de="Barnaby Skinner auf der Bühne am St. Gallen Symposium, 2025" width="600" height="400" loading="lazy">
             </a>
           </div>
 
@@ -327,13 +323,14 @@
 
             <div class="press-photo-actions">
               <a class="download-btn" href="../assets/img/barnaby-skinner-st-gallen-symposium-2025.jpg" download="barnaby-skinner-st-gallen-symposium-2025.jpg">
-                <span data-lang-text="en">Download High-Res JPG ↓</span>
-                <span data-lang-text="de">Hochauflösendes JPG herunterladen ↓</span>
+                <span data-lang-text="en">Download High-Res JPG</span>
+                <span data-lang-text="de">Hochauflösendes JPG herunterladen</span>
+                <span aria-hidden="true">↓</span>
               </a>
               <a class="press-photo-view" href="../assets/img/barnaby-skinner-st-gallen-symposium-2025.jpg" target="_blank" rel="noopener noreferrer">
                 <span data-lang-text="en">Open full size</span>
                 <span data-lang-text="de">Vollbild öffnen</span>
-                <span class="ext-arrow" aria-hidden="true">↗</span>
+                <span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only" data-lang-text="en"> (opens in new tab)</span><span class="sr-only" data-lang-text="de"> (öffnet in neuem Tab)</span>
               </a>
             </div>
           </div>
