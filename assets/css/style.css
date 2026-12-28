@@ -220,18 +220,22 @@ a:focus-visible {
 .hero-card {
   display: grid;
   grid-template-columns: 1fr 220px;
+  grid-template-rows: 1fr auto;
   background: var(--surface);
   border: 1px solid var(--border-strong);
 }
 
 .hero-main {
-  display: flex;
+  display: contents;
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
 }
 
 .hero-top {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
   padding: 2rem 2rem 1.75rem;
 }
 
@@ -273,6 +277,9 @@ a:focus-visible {
 }
 
 .pillar-strip {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
   display: grid;
   grid-template-columns: repeat(5, minmax(max-content, 1fr));
   border-top: 1px solid var(--border-strong);
@@ -313,15 +320,16 @@ a:focus-visible {
 }
 
 .hero-portrait-cell {
-  border-left: 1px solid var(--border-strong);
+  display: contents;
   background: var(--surface-alt);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
 }
 
 .hero-portrait-frame {
-  padding: 0.85rem 0.85rem 0;
+  grid-column: 2;
+  grid-row: 1;
+  border-left: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  padding: 0.85rem;
 }
 
 .hero-portrait-frame img {
@@ -343,12 +351,16 @@ a:focus-visible {
 }
 
 .hero-portrait-meta {
+  grid-column: 2;
+  grid-row: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.65rem 0.85rem;
-  margin-top: 0.75rem;
-  border-top: 1px solid var(--border);
+  padding: 0.7rem 0.85rem;
+  margin-top: 0;
+  border-left: 1px solid var(--border-strong);
+  border-top: 1px solid var(--border-strong);
+  background: var(--surface-alt);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--ink-muted);
@@ -982,6 +994,19 @@ a:hover .ext-arrow {
 @media (max-width: 860px) {
   .hero-card {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .hero-main {
+    display: flex;
+  }
+
+  .hero-top,
+  .pillar-strip,
+  .hero-portrait-frame,
+  .hero-portrait-meta {
+    grid-column: auto;
+    grid-row: auto;
   }
 
   .hero-portrait-cell {
@@ -993,6 +1018,7 @@ a:hover .ext-arrow {
   }
 
   .hero-portrait-frame {
+    border-left: none;
     padding: 0.85rem;
   }
 
