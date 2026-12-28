@@ -490,6 +490,37 @@ a.entry-title:hover {
   color: var(--ink-secondary);
 }
 
+.entry-item--has-thumb {
+  grid-template-columns: 8.75rem 1fr 180px;
+}
+
+.entry-thumb {
+  display: block;
+  line-height: 0;
+  align-self: start;
+  padding-top: 0.15rem;
+}
+
+.entry-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: #e5e5df;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.entry-item--has-thumb:hover .entry-thumb img,
+.entry-thumb:hover img {
+  border-color: var(--accent);
+}
+
+.entry-thumb:hover img {
+  opacity: 0.92;
+}
+
 .panel-footer {
   padding: 0.8rem 1.25rem;
   border-top: 1px solid var(--border);
@@ -940,6 +971,10 @@ a:hover .ext-arrow {
     gap: 1rem;
   }
 
+  .entry-item--has-thumb {
+    grid-template-columns: 8.75rem 1fr 160px;
+  }
+
   .bio-dossier {
     grid-template-columns: 1fr;
   }
@@ -1055,6 +1090,24 @@ a:hover .ext-arrow {
     flex-direction: row;
     align-items: center;
     gap: 0.65rem;
+  }
+
+  .entry-item--has-thumb {
+    grid-template-columns: 1fr;
+  }
+
+  .entry-item--has-thumb .entry-aside {
+    order: 1;
+  }
+
+  .entry-item--has-thumb .entry-thumb {
+    order: 2;
+    padding-top: 0;
+    margin: 0.25rem 0 0.3rem;
+  }
+
+  .entry-item--has-thumb .entry-main {
+    order: 3;
   }
 
   .social-grid {
