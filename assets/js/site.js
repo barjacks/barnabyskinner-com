@@ -55,6 +55,15 @@
     if (window.location.protocol !== 'file:') {
       return;
     }
+    var rootPrefix = '';
+    var scriptEl = document.querySelector('script[src*="assets/js/site.js"]');
+    if (scriptEl) {
+      var scriptSrc = scriptEl.getAttribute('src') || '';
+      var idx = scriptSrc.indexOf('assets/js/site.js');
+      if (idx > 0) {
+        rootPrefix = scriptSrc.slice(0, idx);
+      }
+    }
     var links = document.querySelectorAll('a[data-nav-link]');
     for (var i = 0; i < links.length; i += 1) {
       var rawHref = links[i].getAttribute('data-base-href') || links[i].getAttribute('href');
@@ -66,9 +75,35 @@
       }
       var base = links[i].getAttribute('data-base-href');
       var parts = base.split('#');
+      var path = parts[0];
+      if (path.charAt(0) === '/') {
+        path = rootPrefix + path.slice(1) + (path.charAt(path.length - 1) === '/' ? 'index.html' : '');
+      }
       var hash = parts.length > 1 ? '#' + parts[1] : '';
-      links[i].setAttribute('href', parts[0] + '?lang=' + lang + hash);
+      links[i].setAttribute('href', path + '?lang=' + lang + hash);
     }
+  }
+
+  function getFeedbackStatusText(key, lang) {
+    var isDe = lang === 'de';
+    if (key === 'success') {
+      return isDe
+        ? 'Vielen Dank — Ihre Nachricht wurde gesendet.'
+        : 'Thank you — your message has been sent.';
+    }
+    if (key === 'empty') {
+      return isDe
+        ? 'Bitte geben Sie vor dem Senden eine Nachricht ein.'
+        : 'Please enter a message before sending.';
+    }
+    if (key === 'unconfigured') {
+      return isDe
+        ? 'Formspree ist noch nicht verbunden — ersetzen Sie YOUR_FORM_ID in contact/index.html durch Ihre Formspree-Form-ID, um den Versand zu aktivieren.'
+        : 'Formspree is not connected yet — replace YOUR_FORM_ID in contact/index.html with your Formspree form ID to activate delivery.';
+    }
+    return isDe
+      ? 'Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie direkt an barnaby.skinner@nzz.ch.'
+      : 'Could not send your message right now. Please try again or email barnaby.skinner@nzz.ch directly.';
   }
 
   function syncLocalizedAttributes(normalized) {
@@ -94,6 +129,24 @@
       if (nextAlt) {
         altEls[j].setAttribute('alt', nextAlt);
       }
+    }
+
+    var placeholderEls = document.querySelectorAll('[data-placeholder-en][data-placeholder-de]');
+    for (var k = 0; k < placeholderEls.length; k += 1) {
+      var nextPlaceholder = placeholderEls[k].getAttribute('data-placeholder-' + normalized);
+      if (nextPlaceholder) {
+        placeholderEls[k].setAttribute('placeholder', nextPlaceholder);
+      }
+    }
+
+    var feedbackLangInput = document.querySelector('[data-feedback-lang]');
+    if (feedbackLangInput) {
+      feedbackLangInput.value = normalized;
+    }
+
+    var feedbackStatus = document.querySelector('[data-feedback-status]');
+    if (feedbackStatus && feedbackStatus.dataset.statusKey) {
+      feedbackStatus.textContent = getFeedbackStatusText(feedbackStatus.dataset.statusKey, normalized);
     }
   }
 
@@ -199,6 +252,122 @@
     }
   }
 
+  function setupFeedbackForm() {
+    var form = document.querySelector('[data-feedback-form]');
+    if (!form) {
+      return;
+    }
+
+    var subjectInput = form.querySelector('[data-feedback-subject]');
+    var langInput = form.querySelector('[data-feedback-lang]');
+    var submitBtn = form.querySelector('[data-feedback-submit]');
+    var statusEl = form.querySelector('[data-feedback-status]');
+    var messageInput = form.querySelector('#feedback-message');
+    var topicInputs = form.querySelectorAll('input[name="topic"]');
+
+    function syncSubject() {
+      if (!subjectInput) {
+        return;
+      }
+      var checked = form.querySelector('input[name="topic"]:checked');
+      var topic = checked ? checked.value : 'Site feedback';
+      subjectInput.value = '[barnabyskinner.com] ' + topic;
+    }
+
+    function setStatus(key, variant) {
+      if (!statusEl) {
+        return;
+      }
+      statusEl.classList.remove('form-status--success', 'form-status--error', 'form-status--info');
+      if (!key) {
+        delete statusEl.dataset.statusKey;
+        statusEl.textContent = '';
+        return;
+      }
+      statusEl.dataset.statusKey = key;
+      if (variant) {
+        statusEl.classList.add('form-status--' + variant);
+      }
+      var currentLang = document.documentElement.dataset.lang === 'de' ? 'de' : 'en';
+      statusEl.textContent = getFeedbackStatusText(key, currentLang);
+    }
+
+    for (var i = 0; i < topicInputs.length; i += 1) {
+      topicInputs[i].addEventListener('change', syncSubject);
+    }
+    syncSubject();
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      if (submitBtn && submitBtn.disabled) {
+        return;
+      }
+
+      if (messageInput && !messageInput.value.trim()) {
+        setStatus('empty', 'error');
+        messageInput.focus();
+        return;
+      }
+
+      var action = form.getAttribute('action') || '';
+      if (!action || action.indexOf('YOUR_FORM_ID') !== -1) {
+        setStatus('unconfigured', 'info');
+        return;
+      }
+
+      syncSubject();
+      if (langInput) {
+        langInput.value = document.documentElement.dataset.lang === 'de' ? 'de' : 'en';
+      }
+
+      var formData = new FormData(form);
+      var rawEmail = formData.get('email');
+      if (typeof rawEmail === 'string' && !rawEmail.trim()) {
+        formData.delete('email');
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add('is-submitting');
+      }
+      setStatus('', '');
+
+      var finish = function () {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('is-submitting');
+        }
+      };
+
+      window.fetch(action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          Accept: 'application/json'
+        }
+      }).then(
+        function (response) {
+          if (response.ok) {
+            form.reset();
+            syncSubject();
+            if (langInput) {
+              langInput.value = document.documentElement.dataset.lang === 'de' ? 'de' : 'en';
+            }
+            setStatus('success', 'success');
+          } else {
+            setStatus('error', 'error');
+          }
+          finish();
+        },
+        function () {
+          setStatus('error', 'error');
+          finish();
+        }
+      );
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     var urlLang = getUrlLang();
     var storedLang = getStoredLang();
@@ -218,6 +387,7 @@
     }
 
     setupCopyButtons();
+    setupFeedbackForm();
   });
 
   window.addEventListener('pageshow', function (event) {

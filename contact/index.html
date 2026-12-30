@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com https://formspree.io; style-src 'self'; img-src 'self'; base-uri 'none'; form-action https://formspree.io">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title data-title-en="Contact — Barnaby Skinner" data-title-de="Kontakt — Barnaby Skinner">Contact — Barnaby Skinner</title>
   <meta name="description" content="Contact Barnaby Skinner — email and social profiles.">
@@ -11,8 +11,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
   <script src="../assets/js/lang-init.js?v=2"></script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=15">
-  <script defer src="../assets/js/site.js?v=2"></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=16">
+  <script defer src="../assets/js/site.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">
@@ -22,22 +22,22 @@
 
   <header class="topbar-wrap">
     <div class="topbar">
-      <a class="site-brand" href="../index.html" data-nav-link>
+      <a class="site-brand" href="/" data-nav-link>
         <span class="brand-mark" aria-hidden="true">+</span>
         <span>Barnaby Skinner</span>
       </a>
       <div class="topbar-right">
         <nav class="site-nav" aria-label="Primary navigation" data-aria-label-en="Primary navigation" data-aria-label-de="Hauptnavigation">
-          <a href="../index.html" data-nav-link>
+          <a href="/" data-nav-link>
             <span class="nav-idx" aria-hidden="true">01</span>
             <span data-lang-text="en">Home</span>
             <span data-lang-text="de">Start</span>
           </a>
-          <a href="../bio/index.html" data-nav-link>
+          <a href="/bio/" data-nav-link>
             <span class="nav-idx" aria-hidden="true">02</span>
             <span>Bio</span>
           </a>
-          <a href="index.html" aria-current="page" data-nav-link>
+          <a href="/contact/" aria-current="page" data-nav-link>
             <span class="nav-idx" aria-hidden="true">03</span>
             <span data-lang-text="en">Contact</span>
             <span data-lang-text="de">Kontakt</span>
@@ -66,8 +66,8 @@
             <span data-lang-text="en">Contact</span>
             <span data-lang-text="de">Kontakt</span>
           </h1>
-          <p class="page-lead" data-lang-text="en">Editorial inquiries, speaking invitations, and online profiles.</p>
-          <p class="page-lead" data-lang-text="de">Redaktionelle Anfragen, Vortragseinladungen und Profile im Netz.</p>
+          <p class="page-lead" data-lang-text="en">Editorial inquiries, speaking invitations, site feedback, and online profiles.</p>
+          <p class="page-lead" data-lang-text="de">Redaktionelle Anfragen, Vortragseinladungen, Feedback zur Website und Profile im Netz.</p>
         </div>
       </header>
 
@@ -95,6 +95,104 @@
             </button>
             <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
           </div>
+        </div>
+      </section>
+
+      <section class="tech-section" id="feedback" aria-labelledby="heading-feedback">
+        <div class="section-rail">
+          <h2 class="section-label" id="heading-feedback">Feedback</h2>
+          <p class="section-sub" data-lang-text="en">Notes on this website, ideas, or anything else you’d like to share.</p>
+          <p class="section-sub" data-lang-text="de">Rückmeldungen zur Website, Hinweise oder was Sie sonst teilen möchten.</p>
+        </div>
+        <div class="feedback-card">
+          <form class="feedback-form" action="https://formspree.io/f/mnpvrayl" method="POST" data-feedback-form>
+            <input type="hidden" name="_subject" value="[barnabyskinner.com] Site feedback" data-feedback-subject>
+            <input type="hidden" name="page_lang" value="en" data-feedback-lang>
+
+            <div class="form-honeypot" aria-hidden="true">
+              <label for="feedback-website">Website</label>
+              <input type="text" id="feedback-website" name="_gotcha" tabindex="-1" autocomplete="off">
+            </div>
+
+            <fieldset class="form-fieldset">
+              <legend class="form-label">
+                <span data-lang-text="en">Topic</span>
+                <span data-lang-text="de">Thema</span>
+              </legend>
+              <div class="topic-group">
+                <label class="topic-option">
+                  <input type="radio" name="topic" value="Site feedback" checked>
+                  <span class="topic-pill">
+                    <span data-lang-text="en">Site feedback</span>
+                    <span data-lang-text="de">Website-Feedback</span>
+                  </span>
+                </label>
+                <label class="topic-option">
+                  <input type="radio" name="topic" value="Editorial">
+                  <span class="topic-pill">
+                    <span data-lang-text="en">Editorial</span>
+                    <span data-lang-text="de">Redaktionell</span>
+                  </span>
+                </label>
+                <label class="topic-option">
+                  <input type="radio" name="topic" value="Speaking">
+                  <span class="topic-pill">
+                    <span data-lang-text="en">Speaking</span>
+                    <span data-lang-text="de">Vortrag</span>
+                  </span>
+                </label>
+                <label class="topic-option">
+                  <input type="radio" name="topic" value="Other">
+                  <span class="topic-pill">
+                    <span data-lang-text="en">Other</span>
+                    <span data-lang-text="de">Sonstiges</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <label class="form-label" for="feedback-message">
+                <span data-lang-text="en">Message</span>
+                <span data-lang-text="de">Nachricht</span>
+                <span class="form-label-req" aria-hidden="true">*</span>
+              </label>
+              <textarea class="form-textarea" id="feedback-message" name="message" rows="5" required placeholder="Share feedback on the site, a comment, or a note…" data-placeholder-en="Share feedback on the site, a comment, or a note…" data-placeholder-de="Feedback zur Website, ein Hinweis oder eine Nachricht…"></textarea>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="feedback-name">
+                  <span data-lang-text="en">Name</span>
+                  <span data-lang-text="de">Name</span>
+                  <span class="form-label-opt">(optional)</span>
+                </label>
+                <input class="form-input" type="text" id="feedback-name" name="name" autocomplete="name" placeholder="Your name" data-placeholder-en="Your name" data-placeholder-de="Ihr Name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="feedback-email">
+                  <span data-lang-text="en">Email</span>
+                  <span data-lang-text="de">E-Mail</span>
+                  <span class="form-label-opt">(optional)</span>
+                </label>
+                <input class="form-input" type="email" id="feedback-email" name="email" autocomplete="email" placeholder="Only if you’d like a reply" data-placeholder-en="Only if you’d like a reply" data-placeholder-de="Nur falls Sie eine Antwort wünschen">
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <p class="form-note" data-lang-text="en">Sent directly by email via Formspree. Please do not use this form for confidential journalistic tips.</p>
+              <p class="form-note" data-lang-text="de">Wird direkt per E-Mail über Formspree zugestellt. Bitte nicht für vertrauliche journalistische Hinweise verwenden.</p>
+              <button type="submit" class="submit-btn" data-feedback-submit>
+                <span class="submit-label-default" data-lang-text="en">Send Message</span>
+                <span class="submit-label-default" data-lang-text="de">Nachricht senden</span>
+                <span class="submit-label-sending" data-lang-text="en">Sending…</span>
+                <span class="submit-label-sending" data-lang-text="de">Wird gesendet…</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <p class="form-status" role="status" aria-live="polite" data-feedback-status></p>
+          </form>
         </div>
       </section>
 
